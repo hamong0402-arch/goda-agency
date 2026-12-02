@@ -8,7 +8,8 @@ export const siteConfig = {
    * 상담 문의 링크. 실제 상담 채널(카카오톡 채널, 폼, 이메일 등)이 준비되면
    * 이 값을 URL로 교체하세요. null이면 버튼은 '준비 중' 상태로 표시됩니다.
    */
-  contactUrl: 'https://naver.me/GZ6BF43a',
+  contactUrl: 'https://naver.me/GZ6BF43a', // 전문직 블로그 진단 신청서
+  businessContactUrl: 'https://naver.me/54KT44O9', // 사업자 블로그 컨설팅 신청서
   kakaoUrl: 'https://open.kakao.com/o/s7CUhc8h',
   company: {
     representative: '이진주',

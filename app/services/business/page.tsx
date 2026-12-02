@@ -130,7 +130,7 @@ export default function BusinessServicePage() {
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href={siteConfig.contactUrl}
+              href={siteConfig.businessContactUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
@@ -262,7 +262,7 @@ export default function BusinessServicePage() {
             </p>
             <p className="mt-5 text-sm text-white/60">신청서 검토 무료 · 영업일 기준 7일 이내 회신</p>
             <a
-              href={siteConfig.contactUrl}
+              href={siteConfig.businessContactUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"

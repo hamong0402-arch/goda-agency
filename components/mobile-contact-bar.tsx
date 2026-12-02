@@ -18,9 +18,9 @@ export function MobileContactBar() {
         카카오톡 문의
       </a>
       <a
-        href={siteConfig.contactUrl ?? '/#contact'}
-        target={siteConfig.contactUrl ? '_blank' : undefined}
-        rel={siteConfig.contactUrl ? 'noopener noreferrer' : undefined}
+        href={isBusiness ? siteConfig.businessContactUrl : siteConfig.contactUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         className="flex min-h-14 items-center justify-center bg-brand text-[15px] font-semibold text-white"
       >
         {isBusiness ? '컨설팅 신청' : '무료 진단 신청'}
