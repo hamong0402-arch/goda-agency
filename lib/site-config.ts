@@ -17,7 +17,7 @@ export const siteConfig = {
     address: '경기도 수원시 권선구 금곡로 219, 7동 09호 B01(금곡동,리더스빌딩)',
     email: 'hamong0402@gmail.com',
   },
-  privacyPolicyUrl: null as string | null,
+  privacyPolicyUrl: '/privacy' as string | null,
 }
 
 /**

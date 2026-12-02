@@ -1,0 +1,110 @@
+import type { Metadata } from 'next'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
+import { siteConfig } from '@/lib/site-config'
+
+export const metadata: Metadata = {
+  title: '개인정보처리방침',
+  description: '고다 에이전시의 개인정보처리방침입니다.',
+  robots: { index: false },
+}
+
+const EFFECTIVE_DATE = '2026년 12월 3일'
+
+export default function PrivacyPage() {
+  const { company } = siteConfig
+
+  const sections: { title: string; body: React.ReactNode }[] = [
+    {
+      title: '1. 수집하는 개인정보 항목',
+      body: (
+        <>
+          <p>고다 에이전시(이하 &lsquo;회사&rsquo;)는 상담 신청을 받기 위해 아래 정보를 수집합니다.</p>
+          <ul>
+            <li>전문직 상담: 성함, 직함, 사무소·병원명, 분야, 지역, 블로그 주소, 연락처, 상담 내용</li>
+            <li>사업자 컨설팅: 성함, 상호, 업종, 매장 지역, 블로그 주소, 연락처, 희망 상품, 상담 내용</li>
+          </ul>
+          <p>
+            상담 신청은 네이버 폼을 통해, 간편 문의는 카카오톡 오픈채팅을 통해 이루어집니다. 이 홈페이지는 회원가입을
+            받지 않으며, 방문만으로 개인정보를 수집하지 않습니다.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: '2. 수집 및 이용 목적',
+      body: <p>상담 신청 내용 확인, 블로그 진단 및 상담 결과 회신, 서비스 안내와 계약 진행에만 이용합니다.</p>,
+    },
+    {
+      title: '3. 보유 및 이용 기간',
+      body: (
+        <>
+          <p>
+            상담이 끝난 뒤 1년간 보관한 후 지체 없이 파기합니다. 계약이 체결된 경우에는 계약 종료 시까지 보관하며,
+            관계 법령에서 정한 보관 기간이 있으면 그 기간 동안 보관합니다.
+          </p>
+          <p>이용자가 삭제를 요청하면 즉시 파기합니다.</p>
+        </>
+      ),
+    },
+    {
+      title: '4. 제3자 제공',
+      body: <p>회사는 이용자의 개인정보를 외부에 제공하지 않습니다. 법령에 따라 요구되는 경우는 예외로 합니다.</p>,
+    },
+    {
+      title: '5. 개인정보 처리를 위한 외부 서비스',
+      body: (
+        <ul>
+          <li>네이버(주) 네이버 폼: 상담 신청서 접수</li>
+          <li>(주)카카오 카카오톡 오픈채팅: 간편 문의</li>
+        </ul>
+      ),
+    },
+    {
+      title: '6. 이용자의 권리',
+      body: (
+        <p>
+          이용자는 언제든지 자신의 개인정보 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. 아래 연락처로 요청하시면
+          지체 없이 처리합니다.
+        </p>
+      ),
+    },
+    {
+      title: '7. 파기 방법',
+      body: <p>전자 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하여 파기합니다.</p>,
+    },
+    {
+      title: '8. 개인정보 보호책임자',
+      body: (
+        <ul>
+          <li>책임자: {company.representative} (대표)</li>
+          <li>이메일: {company.email}</li>
+        </ul>
+      ),
+    },
+    {
+      title: '9. 시행일',
+      body: <p>이 방침은 {EFFECTIVE_DATE}부터 적용됩니다.</p>,
+    },
+  ]
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="bg-white pt-16 md:pt-[4.5rem]">
+        <article className="mx-auto max-w-3xl px-5 pb-24 pt-16 md:px-8 md:pt-24">
+          <h1 className="text-3xl font-extrabold tracking-tight text-ink md:text-5xl">개인정보처리방침</h1>
+          <div className="column-body mt-10 border-t-2 border-ink pt-8">
+            {sections.map((s) => (
+              <section key={s.title}>
+                <h2>{s.title}</h2>
+                {s.body}
+              </section>
+            ))}
+          </div>
+        </article>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

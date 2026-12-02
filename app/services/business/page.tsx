@@ -92,7 +92,7 @@ const steps = [
 ]
 
 const cases = [
-  { title: "동네 상권 요식업", channels: "네이버 플레이스 3년 10개월", result: "리뷰 5,000개" },
+  { title: "동네 상권 요식업", channels: "네이버 플레이스 3년 10개월", result: "리뷰 5,000개", own: true },
   { title: "지역 요식업", channels: "플레이스 콘텐츠", result: "유입 지표 731 → 2,895" },
   { title: "수도권 돌사진 스튜디오", channels: "블로그 + 인스타그램", result: "예약 건수 월 5배" },
 ]
@@ -161,6 +161,27 @@ export default function BusinessServicePage() {
           </div>
         </section>
 
+        <section className="bg-ink py-20 text-white md:py-28">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <h2 className="max-w-3xl text-3xl font-bold leading-tight md:text-5xl">
+              저도 매달 임대료와 인건비를 내는
+              <br />
+              <span className="text-brand">사장입니다.</span>
+            </h2>
+            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-white/75">
+              <p>
+                광고비를 쓰고도 손님이 늘지 않는 답답함을 압니다. 매출이 떨어지면 어디서부터 손을 대야 할지 막막한
+                마음도 압니다.
+              </p>
+              <p className="font-semibold text-white">
+                그래서 조회수만 올리는 방법은 알려 드리지 않습니다. 동네 매장에서 리뷰 5,000개를 만들기까지 직접 겪은
+                시행착오로, 사장님이 혼자서도 계속할 수 있는 구조를 잡아 드립니다.
+              </p>
+            </div>
+            <p className="mt-8 text-sm text-white/60">고다 에이전시 대표 {siteConfig.company.representative}</p>
+          </div>
+        </section>
+
         <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
           <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">손님이 찾아오는 블로그의<br />네 가지 기준을 점검합니다</h2>
 
@@ -204,9 +225,15 @@ export default function BusinessServicePage() {
                 </article>
               ))}
             </div>
-            <p className="mt-5 text-sm text-muted-foreground">
-              부가세 별도 · 블로그 대행이 필요하시면 별도로 문의해 주세요.
-            </p>
+            <div className="mt-6 space-y-1 text-[15px] leading-relaxed text-ink">
+              <p>
+                <strong>신청서 검토는 무료</strong>이며, 진단 리포트부터 유료로 진행됩니다. (부가세 별도)
+              </p>
+              <p className="text-muted-foreground">
+                신청서에서 원하는 상품을 선택해 주세요. 아직 정하지 못하셨다면 &lsquo;아직 결정 못함&rsquo;을 고르시면 맞는
+                상품을 안내해 드립니다.
+              </p>
+            </div>
 
             <h3 className="mt-20 text-2xl font-bold text-ink md:text-3xl">신청부터 코칭까지, 이렇게 진행됩니다</h3>
             <ol className="mt-8 grid gap-4 md:grid-cols-4">
@@ -231,6 +258,9 @@ export default function BusinessServicePage() {
                 className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border border-border px-6 py-5"
               >
                 <span>
+                  {"own" in c && c.own && (
+                    <span className="mr-2 bg-brand px-2 py-0.5 align-middle text-xs font-bold text-white">직접 운영</span>
+                  )}
                   <span className="text-lg font-semibold text-ink">{c.title}</span>
                   <span className="ml-2 text-sm text-muted-foreground">{c.channels}</span>
                 </span>

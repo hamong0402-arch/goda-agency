@@ -59,7 +59,7 @@ const professionalCases: Case[] = [
 ]
 
 const businessCases = [
-  { title: '동네 상권 요식업', channels: '플레이스 3년 10개월', result: '리뷰 5,000개' },
+  { title: '동네 상권 요식업', channels: '플레이스 3년 10개월', result: '리뷰 5,000개', own: true },
   { title: '지역 요식업', channels: '플레이스 콘텐츠', result: '유입 지표 731 → 2,895' },
   { title: '수도권 돌사진 스튜디오', channels: '블로그 + 인스타그램', result: '예약 건수 월 5배' },
 ]
@@ -120,6 +120,9 @@ export function Portfolio() {
                 className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-secondary px-5 py-4"
               >
                 <span>
+                  {'own' in c && c.own && (
+                    <span className="mr-2 bg-brand px-2 py-0.5 align-middle text-xs font-bold text-white">직접 운영</span>
+                  )}
                   <span className="font-semibold text-ink">{c.title}</span>
                   <span className="ml-2 text-sm text-muted-foreground">{c.channels}</span>
                 </span>

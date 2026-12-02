@@ -55,6 +55,29 @@ const channels = [
   },
 ]
 
+const roadmap = [
+  {
+    when: "1개월차",
+    title: "기반 설계",
+    items: ["경쟁 전문가 분석", "분야별 키워드 구조 설계", "강점과 차별점 정리", "첫 달 30편 발행"],
+  },
+  {
+    when: "2~3개월차",
+    title: "검색 접점 확대",
+    items: ["유입 키워드 분석", "세부 분야 키워드 확장", "상담까지의 동선 점검"],
+  },
+  {
+    when: "4~6개월차",
+    title: "상담 전환 개선",
+    items: ["반응 좋은 주제 강화", "전문성 · 사례 콘텐츠 축적", "들어온 문의 유형 분석"],
+  },
+  {
+    when: "7~12개월차",
+    title: "이름이 검색되는 브랜드",
+    items: ["대표님 이름 검색 확대", "핵심 분야 집중", "기존 글 개선 · 채널 확장"],
+  },
+]
+
 const problems = [
   {
     number: "01",
@@ -301,6 +324,37 @@ export default function ProfessionalServicePage() {
         </section>
 
         <Process />
+
+        <section className="bg-[#f3f4f6] py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">
+              3개월은 시작입니다.
+              <br />
+              <span className="text-brand">1년을 보고 설계합니다.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              글을 써 주는 대행사가 아니라, 대표님의 이름이 검색되는 날까지 함께 가는 파트너가 되겠습니다.
+            </p>
+
+            <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {roadmap.map((r) => (
+                <li key={r.when} className="bg-white p-6">
+                  <p className="text-sm font-bold text-brand">{r.when}</p>
+                  <h3 className="mt-2 text-xl font-bold text-ink">{r.title}</h3>
+                  <ul className="mt-4 space-y-1.5 text-[15px] leading-relaxed text-muted-foreground">
+                    {r.items.map((item) => (
+                      <li key={item}>· {item}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+
+            <p className="mt-6 text-sm text-muted-foreground">
+              성과를 보장하는 일정이 아니라, 단계별 운영 목표와 방향입니다.
+            </p>
+          </div>
+        </section>
 
         <section className="bg-[#191919] py-20 text-white md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">

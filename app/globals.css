@@ -124,8 +124,12 @@
   line-height: 1.85;
   word-break: keep-all;
 }
-.column-body > * + * {
+.column-body > * + *,
+.column-body section > * + * {
   margin-top: 1.25em;
+}
+.column-body > section:first-child > h2:first-child {
+  margin-top: 0;
 }
 .column-body h2 {
   margin-top: 2.4em;

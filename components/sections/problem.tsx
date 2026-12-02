@@ -1,35 +1,49 @@
 import { Reveal } from '@/components/reveal'
-import { SectionLabel } from '@/components/section-label'
 
-const symptoms = [
-  { title: '검색에서 발견되지 않는 블로그', desc: '고객이 실제로 검색하는 질문과 발행하는 글의 주제가 어긋나 있다면, 발행량만 늘려서는 문제를 해결하기 어렵습니다.' },
-  { title: '조회수는 있지만 문의가 없는 블로그', desc: '방문자가 필요한 정보를 얻었더라도 우리를 선택할 이유와 다음 행동이 보이지 않을 수 있습니다.' },
-  { title: '대행을 맡겨도 무엇이 달라졌는지 모르는 블로그', desc: '한 달에 몇 편을 썼는지만으로는 운영의 방향을 판단하기 어렵습니다. 유입 키워드와 실제 반응을 함께 확인해야 합니다.' },
+const pains = [
+  '매달 대행비를 내는데, 정작 들어오는 문의가 없습니다.',
+  '검색 상위에 올라가도 상담으로 이어지지 않습니다.',
+  '다른 전문가의 블로그와 다른 점이 보이지 않습니다.',
+  '대행사가 쓴 글에서 나의 전문성이 느껴지지 않습니다.',
 ]
 
+/** 홈: 첫 화면과 서비스 소개 사이, 방문자의 고민을 먼저 짚는 영역 */
 export function Problem() {
   return (
-    <section id="problem" aria-labelledby="problem-title" className="bg-secondary py-20 md:py-28">
+    <section id="problem" aria-labelledby="problem-title" className="bg-ink py-20 text-white md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-3xl">
-          <SectionLabel index="01" label="The Real Problem" />
-          <h2 id="problem-title" className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]">
-            블로그의 문제는 <span className="text-brand">글이 부족해서가</span><br className="hidden sm:block" /> 아닐 수도 있습니다.
+          <h2
+            id="problem-title"
+            className="text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
+          >
+            블로그를 운영하는데,
+            <br />
+            <span className="text-brand">왜 상담 문의는 늘지 않을까요?</span>
           </h2>
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            글을 계속 쓰면 언젠가 고객이 찾아올까요? 먼저 지금 어디에서 막히고 있는지 확인해야 합니다. 같은 블로그 문제처럼 보여도 원인은 다를 수 있습니다.
-          </p>
         </Reveal>
-        <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3">
-          {symptoms.map((s, i) => (
-            <Reveal key={s.title} delay={i*80} className="border-t-2 border-ink pt-6">
-              <p className="text-sm font-bold text-brand">0{i+1}</p>
-              <h3 className="mt-4 text-xl font-bold md:text-2xl">{s.title}</h3>
-              <p className="mt-4 leading-relaxed text-muted-foreground">{s.desc}</p>
+
+        <ul className="mt-10 grid gap-3 md:mt-12 md:grid-cols-2">
+          {pains.map((p, i) => (
+            <Reveal
+              as="li"
+              key={p}
+              delay={i * 60}
+              className="flex gap-3 border border-white/15 px-5 py-5 text-base leading-relaxed text-white/90 md:text-lg"
+            >
+              <span aria-hidden className="font-bold text-brand">✓</span>
+              <span>{p}</span>
             </Reveal>
           ))}
-        </div>
-        <p className="mt-12 text-lg font-semibold text-ink">고다 에이전시는 검색 유입부터 고객의 선택까지, 어디에서 막히는지 먼저 확인합니다.</p>
+        </ul>
+
+        <Reveal className="mt-12 max-w-3xl border-l-4 border-brand pl-5 md:pl-6">
+          <p className="text-xl leading-snug font-bold md:text-2xl">글이 부족한 게 아니라, 설계가 없는 것입니다.</p>
+          <p className="mt-3 leading-relaxed text-white/70 md:text-lg">
+            제품을 만들 때 겉모습보다 구조를 먼저 설계하듯, 고다 에이전시는 글을 쓰기 전에 고객이 대표님을 선택해야 하는
+            이유와 그 이유가 전달되는 순서부터 설계합니다.
+          </p>
+        </Reveal>
       </div>
     </section>
   )

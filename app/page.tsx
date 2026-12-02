@@ -1,6 +1,7 @@
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { Hero } from '@/components/sections/hero'
+import { Problem } from '@/components/sections/problem'
 import { Services } from '@/components/sections/services'
 import { Portfolio } from '@/components/sections/portfolio'
 import { LatestColumns } from '@/components/sections/latest-columns'
@@ -19,6 +20,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
+        <Problem />
         <Services />
         <Portfolio />
         <About />
