@@ -47,11 +47,48 @@ const topics = [
   },
 ]
 
+const products = [
+  {
+    name: "블로그 · 플레이스 진단 리포트",
+    price: "15만 원",
+    forWhom: "무엇이 문제인지부터 알고 싶은 사장님",
+    items: [
+      "블로그와 네이버 플레이스 현재 상태 점검",
+      "문제점과 개선 방향을 정리한 진단 리포트 제공",
+      "접수 후 영업일 기준 7일 이내 전달",
+    ],
+  },
+  {
+    name: "진단 + 1:1 컨설팅",
+    price: "50만 원",
+    forWhom: "방향만 잡아 주면 직접 해 보겠다는 사장님",
+    items: [
+      "진단 리포트 포함",
+      "2시간 1:1 컨설팅으로 진단 결과 함께 검토",
+      "우리 가게 키워드와 먼저 써야 할 글 주제 확정",
+      "플레이스 소개글 · 사진 개선 방향 정리",
+    ],
+  },
+  {
+    name: "블로그 설계 + 1개월 운영 코칭",
+    price: "100만 원",
+    forWhom: "혼자서도 굴러가는 블로그를 만들고 싶은 사장님",
+    featured: true,
+    items: [
+      "진단 + 1:1 컨설팅 포함",
+      "키워드 구조와 한 달 발행 계획 설계",
+      "4주간 카카오톡 운영 코칭",
+      "사장님이 쓴 글 8편 직접 첨삭",
+      "4주차 점검으로 다음 달 방향 재설계",
+    ],
+  },
+]
+
 const steps = [
   { title: "컨설팅 신청", description: "가게 정보와 블로그 주소, 고민을 남겨 주세요." },
-  { title: "블로그 진단", description: "현재 블로그와 경쟁 가게를 함께 살펴봅니다." },
-  { title: "대면 컨설팅", description: "직접 만나 진단 결과와 키워드, 글쓰기 방향을 함께 정리합니다." },
-  { title: "기간 내 점검", description: "컨설팅 기간 동안 사장님의 운영 상황을 함께 보며 방향을 다듬습니다." },
+  { title: "상품 안내", description: "신청 내용을 검토해 가게에 맞는 상품을 안내해 드립니다." },
+  { title: "블로그 진단", description: "현재 블로그와 플레이스, 경쟁 가게를 함께 살펴봅니다." },
+  { title: "컨설팅 · 코칭", description: "진단 결과를 바탕으로 키워드와 글쓰기 방향을 함께 정리합니다." },
 ]
 
 const cases = [
@@ -142,13 +179,39 @@ export default function BusinessServicePage() {
 
         <section className="bg-secondary py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">직접 만나, 기간 내내 함께 봅니다</h2>
-            <p className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
-              <span className="bg-ink px-3 py-1.5 text-white">기간제</span>
-              <span className="bg-ink px-3 py-1.5 text-white">대면 진행</span>
+            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">
+              필요한 만큼만,
+              <br />
+              <span className="text-brand">세 가지 중에 고르시면 됩니다.</span>
+            </h2>
+
+            <div className="mt-12 grid gap-4 lg:grid-cols-3">
+              {products.map((p) => (
+                <article
+                  key={p.name}
+                  className={`flex flex-col bg-white p-7 ${p.featured ? "border-2 border-brand" : "border border-border"}`}
+                >
+                  {p.featured && <p className="mb-3 text-sm font-bold text-brand">추천</p>}
+                  <h3 className="text-xl font-bold leading-snug text-ink">{p.name}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{p.forWhom}</p>
+                  <p className="mt-6 text-3xl font-extrabold tracking-tight text-ink">{p.price}</p>
+                  <ul className="mt-6 space-y-2 border-t border-border pt-6 text-[15px] leading-relaxed text-ink">
+                    {p.items.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="text-brand">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-muted-foreground">
+              부가세 별도 · 블로그 대행이 필요하시면 별도로 문의해 주세요.
             </p>
 
-            <ol className="mt-12 grid gap-4 md:grid-cols-4">
+            <h3 className="mt-20 text-2xl font-bold text-ink md:text-3xl">신청부터 코칭까지, 이렇게 진행됩니다</h3>
+            <ol className="mt-8 grid gap-4 md:grid-cols-4">
               {steps.map((step, i) => (
                 <li key={step.title} className="bg-white p-6">
                   <p className="text-sm font-bold text-brand">STEP {String(i + 1).padStart(2, "0")}</p>
@@ -195,9 +258,9 @@ export default function BusinessServicePage() {
               <span className="text-brand">설계된 블로그가 있습니다.</span>
             </h2>
             <p className="mt-7 max-w-2xl leading-relaxed text-white/70">
-              가게 정보와 지금 블로그의 고민을 알려 주세요. 진단 후 컨설팅 방향을 안내해 드립니다.
+              가게 정보와 지금 블로그의 고민을 알려 주세요. 신청 내용을 검토해 맞는 상품을 안내해 드립니다.
             </p>
-            <p className="mt-5 text-sm text-white/60">최초 진단 무료 · 영업일 기준 7일 이내 회신</p>
+            <p className="mt-5 text-sm text-white/60">신청서 검토 무료 · 영업일 기준 7일 이내 회신</p>
             <a
               href={siteConfig.contactUrl}
               target="_blank"
