@@ -11,12 +11,56 @@ export const metadata: Metadata = {
     "15년차 제품 설계자 출신이 변호사·법무법인·병원 등 전문직의 블로그를 밑바닥부터 설계하고, 유튜브·스레드까지 함께 운영합니다.",
 }
 
+const fields = [
+  {
+    name: "변호사 · 법무법인",
+    who: "사건 유형과 지역으로 변호사를 찾는 의뢰인",
+    example: "수원 이혼 재산분할 · 음주운전 초범 처벌",
+  },
+  {
+    name: "병원 · 한의원",
+    who: "증상과 치료 방법으로 병원을 고르는 환자",
+    example: "허리디스크 비수술 치료 · 교통사고 한의원",
+  },
+  {
+    name: "세무사",
+    who: "세금 문제가 생겨 믿을 만한 세무사를 찾는 대표님",
+    example: "종합소득세 경정청구 · 개인사업자 법인 전환",
+  },
+  {
+    name: "노무사",
+    who: "해고·임금 문제로 급하게 상담처를 찾는 근로자와 사업주",
+    example: "부당해고 구제신청 · 체불임금 진정",
+  },
+]
+
+const channels = [
+  {
+    name: "블로그",
+    badge: "기본 · 월 20편",
+    description:
+      "검색에서 발견되고 상담으로 이어지는 기반입니다. 키워드 구조부터 설계해 첫 달 30편, 이후 매달 20편을 발행합니다.",
+  },
+  {
+    name: "유튜브",
+    badge: "함께 운영 가능",
+    description:
+      "블로그에서 반응이 확인된 주제를 영상으로 넓힙니다. 대표님의 얼굴과 말투가 보이면, 상담 전에 신뢰가 먼저 생깁니다.",
+  },
+  {
+    name: "스레드",
+    badge: "함께 운영 가능",
+    description:
+      "짧은 글로 대표님의 관점과 이름을 자주 노출합니다. 검색하기 전부터 기억에 남는 전문가가 되도록 돕습니다.",
+  },
+]
+
 const problems = [
   {
     number: "01",
     title: "비슷한 설명이 반복되고 있습니다.",
     description:
-      "법률이나 전문 정보를 전달하지만, 정작 해당 전문가를 선택해야 하는 이유는 잘 드러나지 않는 경우가 있습니다.",
+      "법률·의료·세무 정보를 성실하게 전달하지만, 정작 이 전문가를 선택해야 하는 이유는 잘 드러나지 않는 경우가 많습니다.",
   },
   {
     number: "02",
@@ -28,7 +72,7 @@ const problems = [
     number: "03",
     title: "전문성이 글에서 충분히 느껴지지 않습니다.",
     description:
-      "경력과 업무 분야를 나열하는 것만으로는 사건을 바라보는 관점과 실제 일하는 방식을 전달하기 어렵습니다.",
+      "경력과 업무 분야를 나열하는 것만으로는 문제를 바라보는 관점과 실제 일하는 방식을 전달하기 어렵습니다.",
   },
 ]
 
@@ -37,19 +81,19 @@ const process = [
     number: "01",
     title: "강점 설계",
     description:
-      "업무 분야, 주요 의뢰인, 상담 과정을 검토해 이 변호사를 선택해야 하는 이유를 먼저 정의합니다.",
+      "전문 분야, 주요 고객, 상담 과정을 검토해 수많은 전문가 중 이 사람을 선택해야 하는 이유를 먼저 정의합니다.",
   },
   {
     number: "02",
     title: "키워드 구조 설계",
     description:
-      "'지역 + 사건 + 세부 쟁점'처럼 의뢰인이 실제로 검색하는 단위로 키워드를 쪼개고, 발행 순서를 짭니다.",
+      "'지역 + 분야 + 세부 고민'처럼 고객이 실제로 검색하는 단위로 키워드를 쪼개고, 발행 순서를 짭니다.",
   },
   {
     number: "03",
     title: "신뢰의 동선 설계",
     description:
-      "판례 나열 대신 의뢰인의 이야기로, 판단 기준과 일하는 방식이 보이도록 쓰고 상담 창구까지 연결합니다.",
+      "전문 용어 나열 대신 고객이 겪는 상황으로, 판단 기준과 일하는 방식이 보이도록 쓰고 상담 창구까지 연결합니다. 직역별 광고 규정도 지킵니다.",
   },
   {
     number: "04",
@@ -67,7 +111,7 @@ export default function ProfessionalServicePage() {
       <main className="bg-white pt-16 md:pt-[4.5rem]">
         <section className="mx-auto max-w-7xl px-5 pb-20 pt-20 md:px-8 md:pt-28">
           <p className="text-sm font-semibold text-brand">
-            전문직 마케팅 대행
+            변호사 · 법무법인 · 병원 · 한의원 · 세무 · 노무
           </p>
 
           <h1 className="mt-8 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl">
@@ -80,7 +124,7 @@ export default function ProfessionalServicePage() {
 
           <div className="mt-10 max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
-              고객은 전문적인 문제를 해결하기 위해 검색합니다.
+              의뢰인도, 환자도, 대표님도 문제가 생기면 먼저 검색합니다.
               그리고 여러 전문가의 글을 읽으며 누구에게
               상담을 요청할지 고민합니다.
             </p>
@@ -110,6 +154,32 @@ export default function ProfessionalServicePage() {
             >
               운영 사례 보기
             </Link>
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-white py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">
+              분야는 달라도,
+              <br />
+              <span className="text-brand">검색에서 선택받는 구조는 같습니다.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              고객이 어떤 말로 검색하는지부터 다릅니다. 분야마다 검색어와 고민을 따로 설계합니다.
+            </p>
+
+            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {fields.map((f) => (
+                <article key={f.name} className="flex flex-col border-t-2 border-ink pt-6">
+                  <h3 className="text-xl font-bold text-ink">{f.name}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{f.who}</p>
+                  <p className="mt-auto pt-5 text-sm">
+                    <span className="block font-semibold text-brand">이런 검색어로 찾습니다</span>
+                    <span className="mt-1 block text-ink">{f.example}</span>
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -157,7 +227,7 @@ export default function ProfessionalServicePage() {
             <p>
               제품 설계에서 배운 건, 겉모습보다 구조가 먼저라는 것입니다.
               블로그도 같습니다. 글을 더 쓰기 전에 키워드 구조와 글의 순서,
-              의뢰인이 상담까지 움직이는 길을 먼저 설계해야 합니다.
+              고객이 상담까지 움직이는 길을 먼저 설계해야 합니다.
             </p>
             <p>
               실제로 지방 신규 개업 변호사님은 글을 늘린 것이 아니라
@@ -176,6 +246,31 @@ export default function ProfessionalServicePage() {
           >
             전문직 운영 사례 5건 보기 →
           </Link>
+        </section>
+
+        <section className="border-t border-border bg-white py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">
+              블로그만으로도 충분합니다.
+              <br />
+              <span className="text-brand">원하시면 영상과 숏폼까지 함께합니다.</span>
+            </h2>
+
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {channels.map((c) => (
+                <article key={c.name} className="border border-border p-7">
+                  <p className="text-sm font-semibold text-brand">{c.badge}</p>
+                  <h3 className="mt-2 text-2xl font-bold text-ink">{c.name}</h3>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">{c.description}</p>
+                </article>
+              ))}
+            </div>
+
+            <p className="mt-8 max-w-3xl leading-relaxed text-ink">
+              실제로 블로그와 유튜브를 함께 운영한 형사 전문 법무법인은, 네이버 유입의 대부분이 변호사 이름 검색에서
+              들어옵니다. 유튜브 · 스레드의 운영 범위와 비용은 상담 때 따로 안내해 드립니다.
+            </p>
+          </div>
         </section>
 
         <section className="bg-[#f3f4f6] py-20 md:py-28">
@@ -224,7 +319,7 @@ export default function ProfessionalServicePage() {
             </p>
 
             <p className="mt-5 text-sm text-white/60">
-              최초 검토 무료 · 영업일 기준 7일 이내 회신
+              최초 진단 무료 · 영업일 기준 7일 이내 회신
             </p>
 
             <Link
