@@ -101,16 +101,14 @@ export default function ProfessionalServicePage() {
               rel="noopener noreferrer"
               className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
             >
-              전문직 블로그 상담 신청하기 →
+              전문직 블로그 진단 신청 →
             </Link>
-            <a
-              href={siteConfig.kakaoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/#portfolio"
               className="inline-flex justify-center border border-ink px-7 py-4 font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              카톡 상담 신청
-            </a>
+              운영 사례 보기
+            </Link>
           </div>
         </section>
 
@@ -226,24 +224,14 @@ export default function ProfessionalServicePage() {
               최초 검토 무료 · 영업일 기준 7일 이내 회신
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                href={siteConfig.contactUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
-              >
-                전문직 블로그 상담 신청하기 →
-              </Link>
-              <a
-                href={siteConfig.kakaoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex justify-center border border-white/50 px-7 py-4 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
-              >
-                카톡 상담 신청
-              </a>
-            </div>
+            <Link
+              href={siteConfig.contactUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
+            >
+              전문직 블로그 진단 신청 →
+            </Link>
           </div>
         </section>
       </main>

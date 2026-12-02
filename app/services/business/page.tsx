@@ -135,15 +135,13 @@ export default function BusinessServicePage() {
               rel="noopener noreferrer"
               className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
             >
-              사업자 블로그 컨설팅 신청하기 →
+              사업자 블로그 컨설팅 신청 →
             </a>
             <a
-              href={siteConfig.kakaoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#cases"
               className="inline-flex justify-center border border-ink px-7 py-4 font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              카카오톡으로 문의하기
+              운영 사례 보기
             </a>
           </div>
         </section>
@@ -223,7 +221,7 @@ export default function BusinessServicePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+        <section id="cases" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
           <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">현장에서 만든 결과</h2>
 
           <ul className="mt-10 grid gap-3 md:grid-cols-2">
@@ -267,7 +265,7 @@ export default function BusinessServicePage() {
               rel="noopener noreferrer"
               className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
             >
-              사업자 블로그 컨설팅 신청하기 →
+              사업자 블로그 컨설팅 신청 →
             </a>
           </div>
         </section>
