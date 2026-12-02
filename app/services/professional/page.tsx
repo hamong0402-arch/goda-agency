@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "전문직 마케팅 대행",
@@ -93,14 +94,24 @@ export default function ProfessionalServicePage() {
             </p>
           </div>
 
-          <Link
-            href="https://naver.me/GZ6BF43a"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-flex bg-brand px-7 py-4 font-semibold text-white"
-          >
-            전문직 블로그 상담 신청하기 →
-          </Link>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link
+              href={siteConfig.contactUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
+            >
+              전문직 블로그 상담 신청하기 →
+            </Link>
+            <a
+              href={siteConfig.kakaoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex justify-center border border-ink px-7 py-4 font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+            >
+              카톡 상담 신청
+            </a>
+          </div>
         </section>
 
         <section className="bg-[#f3f4f6] py-20 md:py-28">
@@ -215,14 +226,24 @@ export default function ProfessionalServicePage() {
               최초 검토 무료 · 영업일 기준 7일 이내 회신
             </p>
 
-            <Link
-              href="https://naver.me/GZ6BF43a"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white"
-            >
-              전문직 블로그 상담 신청하기 →
-            </Link>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href={siteConfig.contactUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
+              >
+                전문직 블로그 상담 신청하기 →
+              </Link>
+              <a
+                href={siteConfig.kakaoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center border border-white/50 px-7 py-4 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
+              >
+                카톡 상담 신청
+              </a>
+            </div>
           </div>
         </section>
       </main>
