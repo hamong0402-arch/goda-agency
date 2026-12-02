@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
-import { SectionLabel } from '@/components/section-label'
 
 const channels = [
   { name: '블로그', note: '기본 · 월 20편' },
@@ -23,12 +22,13 @@ export function Services() {
     <section id="services" aria-labelledby="services-title" className="bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-3xl">
-          <SectionLabel index="01" label="Services" />
           <h2
             id="services-title"
-            className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
+            className="text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
           >
-            고다가 하는 일
+            고다 에이전시는
+            <br />
+            <span className="text-brand">두 가지에만 집중합니다.</span>
           </h2>
         </Reveal>
 

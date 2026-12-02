@@ -1,5 +1,4 @@
 import { Reveal } from '@/components/reveal'
-import { SectionLabel } from '@/components/section-label'
 
 const highlights = [
   { value: '30편', label: '첫 달 발행' },
@@ -52,17 +51,16 @@ export function Process() {
     <section id="process" aria-labelledby="process-title" className="bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-2xl">
-          <SectionLabel index="03" label="Work Process" />
           <h2
             id="process-title"
-            className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
+            className="text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
           >
-            대행을 맡기시면,
+            계약부터 성과까지,
             <br />
-            <span className="text-brand">이렇게 진행됩니다.</span>
+            <span className="text-brand">모든 과정을 미리 공개합니다.</span>
           </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground md:text-lg">
-            무엇을 언제 하는지, 대표님이 하실 일은 무엇인지 미리 알려 드립니다.
+            언제 무엇이 진행되는지, 대표님께서 준비하실 것은 무엇인지 처음부터 명확하게 안내합니다.
             <span className="mt-1 block text-sm">전문직 블로그 대행 기준</span>
           </p>
         </Reveal>

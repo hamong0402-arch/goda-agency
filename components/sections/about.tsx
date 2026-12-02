@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { Reveal } from '@/components/reveal'
-import { SectionLabel } from '@/components/section-label'
 import { siteConfig } from '@/lib/site-config'
 
 const career = [
@@ -30,10 +29,9 @@ export function About() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <Reveal>
-            <SectionLabel index="04" label="About GODA" />
             <h2
               id="about-title"
-              className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
+              className="text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
             >
               15년 동안 제품을 설계했습니다.
               <br /> <span className="text-brand">지금은 블로그를 설계합니다.</span>

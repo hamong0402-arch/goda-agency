@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config"
 export const metadata: Metadata = {
   title: "사업자 블로그 컨설팅",
   description:
-    "직접 가게를 운영해 본 고다가 사장님의 블로그 방향을 잡아 드립니다. 대행 없이 직접 운영하고 싶은 사업자를 위한 블로그 컨설팅입니다.",
+    "직접 가게를 운영해 본 고다 에이전시가 사장님의 블로그 방향을 잡아 드립니다. 대행 없이 직접 운영하고 싶은 사업자를 위한 블로그 컨설팅입니다.",
 }
 
 const forWhom = [
@@ -55,8 +55,8 @@ const steps = [
 ]
 
 const cases = [
-  { title: "고다가 직접 운영하는 동네 음식점", channels: "네이버 플레이스 3년 10개월", result: "리뷰 5,000개" },
-  { title: "지역 음식점", channels: "플레이스 콘텐츠", result: "유입 지표 731 → 2,895" },
+  { title: "동네 상권 요식업", channels: "네이버 플레이스 3년 10개월", result: "리뷰 5,000개" },
+  { title: "지역 요식업", channels: "플레이스 콘텐츠", result: "유입 지표 731 → 2,895" },
   { title: "수도권 돌사진 스튜디오", channels: "블로그 + 인스타그램", result: "예약 건수 월 5배" },
 ]
 
@@ -72,12 +72,12 @@ export default function BusinessServicePage() {
           <h1 className="mt-8 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl">
             블로그는 사장님이 직접.
             <br />
-            <span className="text-brand">방향은 고다가 잡아 드립니다.</span>
+            <span className="text-brand">방향은 고다 에이전시가 잡아 드립니다.</span>
           </h1>
 
           <div className="mt-10 max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
-              고다는 직접 음식점을 운영하며 블로그 마케팅을 시작했습니다. 광고비를 써도 손님이 늘지 않던
+              고다 에이전시는 직접 음식점을 운영하며 블로그 마케팅을 시작했습니다. 광고비를 써도 손님이 늘지 않던
               시기를 겪으며, 글이 노출되는 것과 손님이 가게를 선택하는 것은 다른 문제라는 걸 배웠습니다.
             </p>
             <p className="font-semibold text-ink">
@@ -88,7 +88,7 @@ export default function BusinessServicePage() {
           <div className="mt-10 max-w-3xl border-t-2 border-ink pt-6">
             <p className="text-sm text-muted-foreground">번화가가 아닌 동네 매장에서, 네이버 플레이스 3년 10개월</p>
             <p className="mt-1 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">리뷰 5,000개</p>
-            <p className="mt-2 text-[15px] text-ink">고다가 지금도 직접 운영하고 있는 매장입니다.</p>
+            <p className="mt-2 text-[15px] text-ink">고다 에이전시가 지금도 직접 운영하고 있는 매장입니다.</p>
           </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -113,8 +113,7 @@ export default function BusinessServicePage() {
 
         <section className="bg-secondary py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <p className="text-sm font-semibold text-brand">FOR WHOM</p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">이런 사장님께 맞습니다</h2>
+            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">이런 사장님을 위한 컨설팅입니다</h2>
 
             <div className="mt-12 grid gap-8 md:grid-cols-3">
               {forWhom.map((item) => (
@@ -128,8 +127,7 @@ export default function BusinessServicePage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-          <p className="text-sm font-semibold text-brand">WHAT WE COVER</p>
-          <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">컨설팅에서 다루는 것</h2>
+          <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">손님이 찾아오는 블로그의<br />네 가지 기준을 점검합니다</h2>
 
           <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
             {topics.map((item) => (
@@ -144,8 +142,7 @@ export default function BusinessServicePage() {
 
         <section className="bg-secondary py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <p className="text-sm font-semibold text-brand">HOW IT WORKS</p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">진행 방식</h2>
+            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">직접 만나, 기간 내내 함께 봅니다</h2>
             <p className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
               <span className="bg-ink px-3 py-1.5 text-white">기간제</span>
               <span className="bg-ink px-3 py-1.5 text-white">대면 진행</span>
@@ -164,8 +161,7 @@ export default function BusinessServicePage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-          <p className="text-sm font-semibold text-brand">CASES</p>
-          <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">사업자 운영 사례</h2>
+          <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">현장에서 만든 결과</h2>
 
           <ul className="mt-10 grid gap-3 md:grid-cols-2">
             {cases.map((c) => (
@@ -194,9 +190,9 @@ export default function BusinessServicePage() {
         <section className="bg-ink py-20 text-white md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <h2 className="text-3xl font-bold leading-tight md:text-5xl">
-              우리 가게 블로그,
+              손님이 찾아오는 가게에는,
               <br />
-              <span className="text-brand">어디서부터 바꿔야 할까요?</span>
+              <span className="text-brand">설계된 블로그가 있습니다.</span>
             </h2>
             <p className="mt-7 max-w-2xl leading-relaxed text-white/70">
               가게 정보와 지금 블로그의 고민을 알려 주세요. 진단 후 컨설팅 방향을 안내해 드립니다.

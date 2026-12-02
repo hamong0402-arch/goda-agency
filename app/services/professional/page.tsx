@@ -65,7 +65,7 @@ export default function ProfessionalServicePage() {
       <main className="bg-white pt-16 md:pt-[4.5rem]">
         <section className="mx-auto max-w-7xl px-5 pb-20 pt-20 md:px-8 md:pt-28">
           <p className="text-sm font-semibold text-brand">
-            PROFESSIONAL BLOG MARKETING
+            전문직 마케팅 대행
           </p>
 
           <h1 className="mt-8 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl">
@@ -88,7 +88,7 @@ export default function ProfessionalServicePage() {
               그리고 믿고 상담할 수 있겠다는 신뢰입니다.
             </p>
             <p className="font-semibold text-ink">
-              고다는 전문 지식뿐 아니라 전문가의 판단 기준과
+              고다 에이전시는 전문 지식뿐 아니라 전문가의 판단 기준과
               일하는 방식이 전달되는 블로그를 지향합니다.
             </p>
           </div>
@@ -105,9 +105,6 @@ export default function ProfessionalServicePage() {
 
         <section className="bg-[#f3f4f6] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <p className="text-sm font-semibold text-brand">
-              THE REAL PROBLEM
-            </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">
               좋은 정보를 발행하는데,
               <br />
@@ -138,9 +135,6 @@ export default function ProfessionalServicePage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-          <p className="text-sm font-semibold text-brand">
-            WHY GODA
-          </p>
           <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">
             15년차 제품 설계자가,
             <br />
@@ -162,7 +156,7 @@ export default function ProfessionalServicePage() {
             </p>
             <p className="font-semibold text-ink">
               검색에서 발견되고, 읽는 과정에서 신뢰가 쌓이고,
-              상담으로 이어지는 구조. 고다가 설계하는 블로그입니다.
+              상담으로 이어지는 구조. 고다 에이전시가 설계하는 블로그입니다.
             </p>
           </div>
 
@@ -176,11 +170,8 @@ export default function ProfessionalServicePage() {
 
         <section className="bg-[#f3f4f6] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <p className="text-sm font-semibold text-brand">
-              HOW WE WORK
-            </p>
             <h2 className="mt-5 text-3xl font-bold text-ink md:text-5xl">
-              고다의 블로그 설계 과정
+              고다 에이전시의 블로그 설계 과정
             </h2>
 
             <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -216,7 +207,7 @@ export default function ProfessionalServicePage() {
 
             <p className="mt-7 max-w-2xl leading-relaxed text-white/70">
               현재 운영 상황과 고민을 남겨주세요.
-              전문 분야와 강점을 살펴보고 고다가 도움을 드릴 수
+              전문 분야와 강점을 살펴보고 고다 에이전시가 도움을 드릴 수
               있는 범위를 검토하겠습니다.
             </p>
 

@@ -1,5 +1,4 @@
 import { Reveal } from '@/components/reveal'
-import { SectionLabel } from '@/components/section-label'
 
 type Case = {
   field: string
@@ -60,8 +59,8 @@ const professionalCases: Case[] = [
 ]
 
 const businessCases = [
-  { title: '고다 직영 동네 음식점', channels: '플레이스 3년 10개월', result: '리뷰 5,000개' },
-  { title: '지역 음식점', channels: '플레이스 콘텐츠', result: '유입 지표 731 → 2,895' },
+  { title: '동네 상권 요식업', channels: '플레이스 3년 10개월', result: '리뷰 5,000개' },
+  { title: '지역 요식업', channels: '플레이스 콘텐츠', result: '유입 지표 731 → 2,895' },
   { title: '수도권 돌사진 스튜디오', channels: '블로그 + 인스타그램', result: '예약 건수 월 5배' },
 ]
 
@@ -70,17 +69,17 @@ export function Portfolio() {
     <section id="portfolio" aria-labelledby="portfolio-title" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-3xl">
-          <SectionLabel index="02" label="Portfolio" />
           <h2
             id="portfolio-title"
-            className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
+            className="text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
           >
-            말보다,
+            설명보다,
             <br />
-            <span className="text-brand">직접 해온 일</span>을 보여드립니다.
+            <span className="text-brand">결과로 증명합니다.</span>
           </h2>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
-            전문직 고객사의 실제 운영 결과입니다. 고객사 보호를 위해 이름은 공개하지 않습니다.
+            고다 에이전시가 설계하고 운영한 전문직 고객사의 실제 성과입니다. 고객사 보호를 위해 이름은 공개하지
+            않습니다.
           </p>
         </Reveal>
 
@@ -104,7 +103,7 @@ export function Portfolio() {
                   <dd className="mt-0.5 text-ink">{c.start}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-muted-foreground">고다가 한 일</dt>
+                  <dt className="text-xs font-semibold text-muted-foreground">고다 에이전시의 설계</dt>
                   <dd className="mt-0.5 text-ink">{c.work}</dd>
                 </div>
               </dl>
@@ -113,7 +112,7 @@ export function Portfolio() {
         </ul>
 
         <Reveal className="mt-14 border-t border-border pt-8">
-          <h3 className="text-lg font-bold">사업자 운영 사례</h3>
+          <h3 className="text-lg font-bold">사업자 성과</h3>
           <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {businessCases.map((c) => (
               <li

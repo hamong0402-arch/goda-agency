@@ -38,7 +38,7 @@ export default function DiagnosisPage() {
       <main className="bg-white pt-16 md:pt-[4.5rem]">
         <section className="mx-auto max-w-7xl px-5 pb-20 pt-20 md:px-8 md:pt-28">
           <p className="text-sm font-semibold text-brand">
-            BLOG DIAGNOSIS & STRATEGY
+            블로그 진단
           </p>
 
           <h1 className="mt-8 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl">
@@ -62,7 +62,7 @@ export default function DiagnosisPage() {
               같은 시행착오가 반복될 수 있습니다.
             </p>
             <p className="font-semibold text-ink">
-              고다는 글의 개수를 늘리기 전에,
+              고다 에이전시는 글의 개수를 늘리기 전에,
               현재 어디에서 막히고 있는지부터 살펴봅니다.
             </p>
           </div>
@@ -77,9 +77,6 @@ export default function DiagnosisPage() {
 
         <section className="bg-[#f3f4f6] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <p className="text-sm font-semibold text-brand">
-              WHAT WE CHECK
-            </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">
               블로그 진단에서
               <br />
@@ -108,9 +105,6 @@ export default function DiagnosisPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-          <p className="text-sm font-semibold text-brand">
-            OUR APPROACH
-          </p>
           <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">
             진단의 목적은
             <br />
@@ -127,7 +121,7 @@ export default function DiagnosisPage() {
               바꿔야 합니다.
             </p>
             <p>
-              고다는 현재 상황에서 우선순위가 높은 문제를
+              고다 에이전시는 현재 상황에서 우선순위가 높은 문제를
               찾고, 실행 가능한 개선 방향을 제안합니다.
             </p>
             <p className="font-semibold text-ink">
@@ -149,7 +143,7 @@ export default function DiagnosisPage() {
             <p className="mt-7 max-w-2xl leading-relaxed text-white/70">
               현재 블로그와 고민을 알려주세요.
               제출하신 내용을 바탕으로 개선 방향과
-              고다가 도움을 드릴 수 있는 범위를 검토합니다.
+              고다 에이전시가 도움을 드릴 수 있는 범위를 검토합니다.
             </p>
             <p className="mt-5 text-sm text-white/60">
               최초 검토 무료 · 영업일 기준 7일 이내 회신
