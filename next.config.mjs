@@ -1,18 +1,8 @@
 /** @type {import('next').NextConfig} */
+// 정적 사이트로 내보냅니다(Cloudflare Pages 배포용). 보안 헤더는 public/_headers 에 있습니다.
 const nextConfig = {
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: [
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-        ],
-      },
-    ]
-  },
+  output: 'export',
+  images: { unoptimized: true },
 }
 
 export default nextConfig

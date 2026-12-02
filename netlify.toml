@@ -1,0 +1,4 @@
+# 이전 기간 동안 넷리파이도 같은 정적 사이트를 내보냅니다. Cloudflare 이전이 끝나면 지워도 됩니다.
+[build]
+  command = "npm run build"
+  publish = "out"

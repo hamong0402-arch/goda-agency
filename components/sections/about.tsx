@@ -72,7 +72,7 @@ export function About() {
         <Reveal delay={120} className="lg:col-span-5">
           <div className="relative aspect-[4/3] overflow-hidden bg-border lg:aspect-[4/5]">
             <Image
-              src="/images/goda-photo.JPG"
+              src="/images/goda-photo.jpg"
               alt="화이트보드에 마케팅 전략을 정리하는 고다 에이전시 대표"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"

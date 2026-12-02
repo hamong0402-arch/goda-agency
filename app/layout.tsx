@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { siteConfig } from '@/lib/site-config'
@@ -61,7 +60,6 @@ export default function RootLayout({
         <ScrollToTop />
         {children}
         <MobileContactBar />
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
