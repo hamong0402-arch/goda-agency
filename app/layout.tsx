@@ -4,6 +4,7 @@ import localFont from 'next/font/local'
 import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 import { ScrollToTop } from "@/components/scroll-to-top"
+import { MobileContactBar } from "@/components/mobile-contact-bar"
 const pretendard = localFont({
   src: './fonts/PretendardVariable.woff2',
   variable: '--font-pretendard',
@@ -19,24 +20,21 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     '고다 에이전시',
-    'GODA AGENCY',
-    '전문직 마케팅',
+    '변호사 마케팅',
     '변호사 블로그',
     '법무법인 마케팅',
-    '병원 마케팅',
-    '세무사 마케팅',
-    '네이버 브랜드 블로그',
-    '콘텐츠 마케팅',
-    '네이버 플레이스',
+    '병원 블로그',
+    '전문직 마케팅',
+    '전문직 블로그 대행',
+    '브랜드 블로그',
   ],
   openGraph: {
     type: 'website',
     locale: 'ko_KR',
     siteName: '고다 에이전시',
-    title: '고다 에이전시 | 블로그는 꾸준히 운영하는데, 왜 상담은 늘지 않을까요?',
+    title: '고다 에이전시 | 전문직의 상담 문의를 만드는 콘텐츠 마케팅',
     description: siteConfig.description,
   },
-  generator: 'v0.app',
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
@@ -59,9 +57,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} scroll-smooth`}>
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased pb-14 md:pb-0">
         <ScrollToTop />
         {children}
+        <MobileContactBar />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

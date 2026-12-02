@@ -1,12 +1,10 @@
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { Hero } from '@/components/sections/hero'
-import { About } from '@/components/sections/about'
-import { Problem } from '@/components/sections/problem'
 import { Services } from '@/components/sections/services'
-import { Why } from '@/components/sections/why'
-import { Process } from '@/components/sections/process'
 import { Portfolio } from '@/components/sections/portfolio'
+import { Process } from '@/components/sections/process'
+import { About } from '@/components/sections/about'
 import { Contact } from '@/components/sections/contact'
 
 export default function Home() {
@@ -21,11 +19,9 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <Problem />
         <Services />
-        <Why />
-        <Process />
         <Portfolio />
+        <Process />
         <About />
         <Contact />
       </main>

@@ -10,6 +10,9 @@ import { cn } from '@/lib/utils'
 
 const primaryItems = headerMenu.filter((item) => !item.highlight)
 const ctaItem = headerMenu.find((item) => item.highlight)
+const ctaExternal = ctaItem?.href?.startsWith('http')
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : {}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
@@ -85,6 +88,7 @@ export function SiteHeader() {
               <li className="ml-1">
                 <Link
                   href={ctaItem.href}
+                  {...ctaExternal}
                   className="inline-flex h-10 items-center bg-brand px-5 text-[15px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-strong"
                 >
                   {ctaItem.label}
@@ -198,6 +202,7 @@ export function SiteHeader() {
         {ctaItem?.href && (
           <Link
             href={ctaItem.href}
+            {...ctaExternal}
             onClick={close}
             className="mt-8 flex h-14 w-full items-center justify-center bg-brand text-base font-semibold text-white transition-colors hover:bg-brand-strong"
           >

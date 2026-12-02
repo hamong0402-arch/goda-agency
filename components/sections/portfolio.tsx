@@ -1,155 +1,133 @@
-"use client"
+import { Reveal } from '@/components/reveal'
+import { SectionLabel } from '@/components/section-label'
 
-import { useRef } from "react"
-import { Reveal } from "@/components/reveal"
-import { SectionLabel } from "@/components/section-label"
+type Case = {
+  field: string
+  title: string
+  channels: string
+  result: string
+  resultNote: string
+  start: string
+  work: string
+}
 
-const portfolioItems = [
+const professionalCases: Case[] = [
   {
-    id: "01",
-    category: "브랜드 콘텐츠 운영",
-    title: "지역 소재 법률사무소",
-    summary: "지역 검색에서 고객과 만날 접점을 만들고, 실제 상담과 선택으로 이어질 수 있는 콘텐츠 흐름을 설계했습니다.",
-    point1: "시작점 | 지역 검색에서 고객과 만날 접점 확보",
-    point2: "접근 | 블로그·카페 콘텐츠 기획 및 운영",
-    point3: "변화 | 실제 수임 발생 확인",
+    field: '법률 · 개업 초기',
+    title: '지방 신규 개업 변호사',
+    channels: '블로그 + 플레이스',
+    result: '0 → 15건',
+    resultNote: '블로그 개설 3개월 만에 월 수임 문의',
+    start: '플레이스와 홈페이지는 갖췄지만, 블로그로 들어오는 문의가 없던 개업 초기',
+    work: '지역+사건 단위의 세부 키워드, 승소 사례를 의뢰인의 이야기로 다시 쓰기, 플레이스 예약·톡톡 연동',
   },
   {
-    id: "02",
-    category: "브랜드 콘텐츠 운영",
-    title: "수도권 소재 법무법인",
-    summary: "전문성을 검색 고객에게 효과적으로 전달할 수 있도록 브랜드 블로그 운영 방향과 유입 흐름을 함께 정리했습니다.",
-    point1: "시작점 | 전문성을 검색 고객에게 효과적으로 전달할 콘텐츠 운영 방향 수립",
-    point2: "접근 | 브랜드 블로그 운영 및 유튜브 콘텐츠 확장",
-    point3: "변화 | 실제 수임 발생 확인",
+    field: '법률 · 이혼',
+    title: '이혼 전문 변호사',
+    channels: '블로그 단독',
+    result: '수임 5건',
+    resultNote: '영상 없이 블로그 하나로',
+    start: '2026년 1월 운영 시작. 영상·SNS 없이 블로그에만 집중',
+    work: '재산분할·협의이혼 등 사건 키워드와 변호사의 철학·일하는 방식을 함께 쌓기. 2월 조회수 3,201, 3월부터 상담 전화',
   },
   {
-    id: "03",
-    category: "오프라인 사업장",
-    title: "지역 음식점 마케팅",
-    summary: "지역 내 검색 유입과 고객 접점을 함께 관리하면서, 매장을 발견하는 흐름을 꾸준히 넓혀갔습니다.",
-    point1: "시작점 | 지역 내 검색 유입 확대",
-    point2: "접근 | 플레이스 콘텐츠와 고객 접점 관리",
-    point3: "변화 | 유입 지표 731 → 2,895",
+    field: '법률 · 형사',
+    title: '형사 전문 법무법인',
+    channels: '블로그 + 유튜브',
+    result: '이름 검색',
+    resultNote: '네이버 유입의 대부분이 변호사 이름 검색',
+    start: '형사 사건 의뢰인에게 변호사 개인의 신뢰를 보여줘야 하는 상황',
+    work: '블로그와 유튜브를 함께 운영해, 키워드보다 변호사 이름을 찾아 들어오는 흐름 만들기',
   },
   {
-    id: "04",
-    category: "지역 소형 스튜디오",
-    title: "수도권 소재 돌사진 스튜디오",
-    summary: "아이 촬영을 찾는 잠재 고객에게 서비스의 강점과 선택 이유가 보이도록 콘텐츠 흐름을 정리했습니다.",
-    point1: "시작점 | 스튜디오를 찾는 잠재 고객에게 서비스를 알리고, 선택할 이유를 전달하는 콘텐츠 구축",
-    point2: "접근 | 브랜드 블로그 운영 및 인스타 콘텐츠 확장",
-    point3: "변화 | 예약 건수 월 5배 상승",
+    field: '법률 · 지역',
+    title: '지역 소재 법률사무소',
+    channels: '블로그 + 카페',
+    result: '수임 발생',
+    resultNote: '지역 검색에서 상담·선임까지',
+    start: '지역 검색에서 의뢰인과 만날 접점이 없던 상태',
+    work: '블로그·카페 콘텐츠를 기획·운영해 상담과 선택으로 이어지는 흐름 설계',
+  },
+  {
+    field: '법률 · 수도권',
+    title: '수도권 소재 법무법인',
+    channels: '블로그 + 유튜브',
+    result: '수임 발생',
+    resultNote: '전문성을 검색 고객에게 전달',
+    start: '전문성은 있지만 검색 고객에게 전달되지 않던 상태',
+    work: '브랜드 블로그 운영 방향을 정리하고 유튜브 콘텐츠로 확장',
   },
 ]
 
+const businessCases = [
+  { title: '고다 직영 동네 음식점', channels: '플레이스 3년 10개월', result: '리뷰 5,000개' },
+  { title: '지역 음식점', channels: '플레이스 콘텐츠', result: '유입 지표 731 → 2,895' },
+  { title: '수도권 돌사진 스튜디오', channels: '블로그 + 인스타그램', result: '예약 건수 월 5배' },
+]
+
 export function Portfolio() {
-  const scrollRef = useRef<HTMLDivElement>(null)
-
-  const scrollLeft = () => {
-    scrollRef.current?.scrollBy({
-      left: -380,
-      behavior: "smooth",
-    })
-  }
-
-  const scrollRight = () => {
-    scrollRef.current?.scrollBy({
-      left: 380,
-      behavior: "smooth",
-    })
-  }
-
   return (
     <section id="portfolio" aria-labelledby="portfolio-title" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal className="flex items-end justify-between gap-6">
-          <div className="max-w-3xl">
-            <SectionLabel index="05" label="Portfolio" />
-            <h2
-              id="portfolio-title"
-              className="mt-5 text-[1.75rem] font-bold leading-snug tracking-tight md:text-[2.75rem] md:leading-[1.3]"
-            >
-              말보다,
-              <br />
-              <span className="text-brand">직접 해온 일</span>을 보여드립니다.
-            </h2>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
-              고객이 어떤 이유로 선택하지 않았는지 살피고,
-              무엇을 바꿨는지 실제 운영 사례로 설명합니다.
-            </p>
-          </div>
-
-          <div className="hidden gap-3 md:flex">
-            <button
-              type="button"
-              onClick={scrollLeft}
-              className="inline-flex h-12 w-12 items-center justify-center border border-ink text-lg font-semibold transition hover:bg-black hover:text-white"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              onClick={scrollRight}
-              className="inline-flex h-12 w-12 items-center justify-center border border-ink text-lg font-semibold transition hover:bg-black hover:text-white"
-            >
-              →
-            </button>
-          </div>
+        <Reveal className="max-w-3xl">
+          <SectionLabel index="02" label="Portfolio" />
+          <h2
+            id="portfolio-title"
+            className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
+          >
+            말보다,
+            <br />
+            <span className="text-brand">직접 해온 일</span>을 보여드립니다.
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
+            전문직 고객사의 실제 운영 결과입니다. 고객사 보호를 위해 이름은 공개하지 않습니다.
+          </p>
         </Reveal>
 
-        <Reveal delay={100} className="mt-12">
-          <div
-            ref={scrollRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {portfolioItems.map((item) => (
-              <article
-                key={item.id}
-                className="min-w-[320px] max-w-[320px] shrink-0 border border-border bg-white p-7 md:min-w-[360px] md:max-w-[360px]"
+        <ul className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+          {professionalCases.map((c, i) => (
+            <Reveal as="li" key={c.title} delay={i * 60} className="flex flex-col border border-border p-6 md:p-7">
+              <p className="text-sm font-semibold text-brand">
+                CASE {String(i + 1).padStart(2, '0')} · {c.field}
+              </p>
+              <h3 className="mt-2 text-xl font-bold tracking-tight">{c.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{c.channels}</p>
+
+              <div className="mt-6 border-t-2 border-ink pt-5">
+                <p className="text-3xl font-extrabold tracking-tight text-ink">{c.result}</p>
+                <p className="mt-1 text-sm font-medium text-ink">{c.resultNote}</p>
+              </div>
+
+              <dl className="mt-6 space-y-3 text-[15px] leading-relaxed">
+                <div>
+                  <dt className="text-xs font-semibold text-muted-foreground">시작점</dt>
+                  <dd className="mt-0.5 text-ink">{c.start}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold text-muted-foreground">고다가 한 일</dt>
+                  <dd className="mt-0.5 text-ink">{c.work}</dd>
+                </div>
+              </dl>
+            </Reveal>
+          ))}
+        </ul>
+
+        <Reveal className="mt-14 border-t border-border pt-8">
+          <h3 className="text-lg font-bold">사업자 운영 사례</h3>
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {businessCases.map((c) => (
+              <li
+                key={c.title}
+                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-secondary px-5 py-4"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-semibold tracking-wide text-brand">
-                      CASE {item.id} / {item.category}
-                    </p>
-                    <h3 className="mt-3 text-[1.7rem] font-bold leading-snug tracking-tight text-ink">
-                      {item.title}
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="mt-8 border-t border-border pt-6">
-                  <p className="text-[15px] leading-7 text-muted-foreground">
-                    {item.summary}
-                  </p>
-
-                  <div className="mt-7 space-y-3 text-[15px] leading-7 text-ink">
-                    <p>{item.point1}</p>
-                    <p>{item.point2}</p>
-                    <p>{item.point3}</p>
-                  </div>
-                </div>
-              </article>
+                <span>
+                  <span className="font-semibold text-ink">{c.title}</span>
+                  <span className="ml-2 text-sm text-muted-foreground">{c.channels}</span>
+                </span>
+                <span className="font-bold text-ink">{c.result}</span>
+              </li>
             ))}
-          </div>
-
-          <div className="mt-6 flex gap-3 md:hidden">
-            <button
-              type="button"
-              onClick={scrollLeft}
-              className="inline-flex h-11 items-center justify-center border border-ink px-5 text-sm font-semibold transition hover:bg-black hover:text-white"
-            >
-              이전
-            </button>
-            <button
-              type="button"
-              onClick={scrollRight}
-              className="inline-flex h-11 items-center justify-center border border-ink px-5 text-sm font-semibold transition hover:bg-black hover:text-white"
-            >
-              다음
-            </button>
-          </div>
+          </ul>
         </Reveal>
       </div>
     </section>

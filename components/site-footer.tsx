@@ -1,5 +1,5 @@
 import { Logo } from '@/components/logo'
-import { navItems, siteConfig } from '@/lib/site-config'
+import { footerLinks, siteConfig } from '@/lib/site-config'
 
 export function SiteFooter() {
   const { company } = siteConfig
@@ -28,9 +28,9 @@ export function SiteFooter() {
           </dl>
           <nav aria-label="푸터 메뉴" className="md:col-span-2">
             <ul className="space-y-2.5 text-sm">
-              {navItems.map((n) => (
-                <li key={n.id}>
-                  <a href={`#${n.id}`} className="text-white/70 transition-colors hover:text-brand">
+              {footerLinks.map((n) => (
+                <li key={n.href}>
+                  <a href={n.href} className="text-white/70 transition-colors hover:text-brand">
                     {n.label}
                   </a>
                 </li>

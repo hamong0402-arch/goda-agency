@@ -1,7 +1,13 @@
-
+import type { Metadata } from "next"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+
+export const metadata: Metadata = {
+  title: "전문직 마케팅 대행",
+  description:
+    "15년차 제품 설계자 출신이 변호사·법무법인·병원 등 전문직의 블로그를 밑바닥부터 설계하고, 유튜브·스레드까지 함께 운영합니다.",
+}
 
 const problems = [
   {
@@ -27,27 +33,27 @@ const problems = [
 const process = [
   {
     number: "01",
-    title: "전문 분야와 강점을 파악합니다.",
+    title: "강점 설계",
     description:
-      "업무 분야, 주요 고객, 상담 과정, 기존 콘텐츠를 검토하고 차별화할 요소를 찾습니다.",
+      "업무 분야, 주요 의뢰인, 상담 과정을 검토해 이 변호사를 선택해야 하는 이유를 먼저 정의합니다.",
   },
   {
     number: "02",
-    title: "고객의 질문에서 콘텐츠를 기획합니다.",
+    title: "키워드 구조 설계",
     description:
-      "잠재 고객이 실제로 궁금해하는 문제를 중심으로 주제와 검색 키워드를 정리합니다.",
+      "'지역 + 사건 + 세부 쟁점'처럼 의뢰인이 실제로 검색하는 단위로 키워드를 쪼개고, 발행 순서를 짭니다.",
   },
   {
     number: "03",
-    title: "전문성과 신뢰가 드러나도록 작성합니다.",
+    title: "신뢰의 동선 설계",
     description:
-      "정보만 나열하지 않고 판단 기준, 검토 과정, 상담 전 확인할 사항 등을 콘텐츠에 담습니다.",
+      "판례 나열 대신 의뢰인의 이야기로, 판단 기준과 일하는 방식이 보이도록 쓰고 상담 창구까지 연결합니다.",
   },
   {
     number: "04",
-    title: "운영 결과를 점검하고 보완합니다.",
+    title: "발행 후 재설계",
     description:
-      "발행 이후 검색 유입과 콘텐츠 반응을 살펴보고 다음 운영 방향에 반영합니다.",
+      "검색 유입과 글별 반응을 보고, 잘된 구조는 키우고 아쉬운 구조는 다음 달에 다시 짭니다.",
   },
 ]
 
@@ -136,34 +142,36 @@ export default function ProfessionalServicePage() {
             WHY GODA
           </p>
           <h2 className="mt-5 text-3xl font-bold leading-tight text-ink md:text-5xl">
-            정보를 설명하는 것을 넘어,
+            15년차 제품 설계자가,
             <br />
             <span className="text-brand">
-              전문가의 관점을 전달합니다.
+              블로그를 밑바닥부터 설계합니다.
             </span>
           </h2>
 
           <div className="mt-10 max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
-              같은 사건이나 문제를 다루더라도 전문가마다
-              중요하게 살펴보는 부분은 다릅니다.
+              제품 설계에서 배운 건, 겉모습보다 구조가 먼저라는 것입니다.
+              블로그도 같습니다. 글을 더 쓰기 전에 키워드 구조와 글의 순서,
+              의뢰인이 상담까지 움직이는 길을 먼저 설계해야 합니다.
             </p>
             <p>
-              고다는 변호사와 법무법인 블로그를 운영하며
-              법률 정보의 정확성뿐 아니라 상담을 고민하는
-              독자의 질문에 답하는 일이 중요하다는 점을
-              확인해 왔습니다.
-            </p>
-            <p>
-              전문 분야와 실제 업무 경험을 바탕으로
-              해당 전문가만의 관점이 드러나는 콘텐츠를
-              기획합니다.
+              실제로 지방 신규 개업 변호사님은 글을 늘린 것이 아니라
+              키워드와 글의 구조를 다시 설계해, 블로그 개설 3개월 만에
+              월 수임 문의 0건에서 15건이 되었습니다.
             </p>
             <p className="font-semibold text-ink">
-              검색에서 발견되고, 읽는 과정에서 신뢰가
-              쌓이는 블로그를 만드는 것이 목표입니다.
+              검색에서 발견되고, 읽는 과정에서 신뢰가 쌓이고,
+              상담으로 이어지는 구조. 고다가 설계하는 블로그입니다.
             </p>
           </div>
+
+          <Link
+            href="/#portfolio"
+            className="mt-8 inline-flex font-semibold text-ink underline underline-offset-4 hover:text-brand"
+          >
+            전문직 운영 사례 5건 보기 →
+          </Link>
         </section>
 
         <section className="bg-[#f3f4f6] py-20 md:py-28">
@@ -172,7 +180,7 @@ export default function ProfessionalServicePage() {
               HOW WE WORK
             </p>
             <h2 className="mt-5 text-3xl font-bold text-ink md:text-5xl">
-              전문직 블로그 운영 과정
+              고다의 블로그 설계 과정
             </h2>
 
             <div className="mt-12 grid gap-8 md:grid-cols-2">

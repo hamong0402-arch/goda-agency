@@ -68,7 +68,7 @@ export default function DiagnosisPage() {
           </div>
 
           <Link
-            href="/#contact"
+            href="https://naver.me/GZ6BF43a" target="_blank" rel="noopener noreferrer"
             className="mt-10 inline-flex bg-brand px-7 py-4 font-semibold text-white"
           >
             블로그 진단·상담 신청하기 →
@@ -155,7 +155,7 @@ export default function DiagnosisPage() {
               최초 검토 무료 · 영업일 기준 7일 이내 회신
             </p>
             <Link
-              href="/#contact"
+              href="https://naver.me/GZ6BF43a" target="_blank" rel="noopener noreferrer"
               className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white"
             >
               블로그 진단·상담 신청하기 →

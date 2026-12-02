@@ -1,77 +1,84 @@
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
 
-const services = [
+const channels = [
+  { name: '블로그', note: '기본 · 월 20편' },
+  { name: '유튜브', note: '함께 운영 가능' },
+  { name: '스레드', note: '함께 운영 가능' },
+]
+
+const subServices = [
   {
-    no: '01',
-    en: 'Brand Blog',
-    title: '사업자 블로그 대행',
-    desc: '사업의 강점과 고객이 실제로 궁금해하는 내용을 연결합니다. 지역·서비스 키워드를 분석하고, 처음 검색하는 고객도 우리 사업을 이해할 수 있도록 콘텐츠를 기획하고 운영합니다.',
-    tags: ['사업자 블로그', '지역 서비스 키워드'],
-  },
-  {
-    no: '02',
-    en: 'Content Strategy',
-    title: '전문직 블로그 대행',
-    desc: '변호사·법무법인·병원·한의원 등 전문직의 경험과 판단 기준을 독자가 이해할 수 있는 언어로 바꿉니다. 검색 의도와 전문 정보의 정확성을 함께 살핍니다.',
-    tags: ['전문직 콘텐츠', '검색 의도 분석'],
-  },
-  {
-    no: '03',
-    en: 'Data & Insight',
-    title: '블로그 진단·설계와 운영 분석',
-    desc: '글의 개수보다 먼저 현재 유입과 콘텐츠 구조를 진단합니다. 운영 중에는 검색 키워드와 콘텐츠 반응을 분석해 다음 실행 방향을 조정합니다.',
-    tags: ['블로그 진단', '월간 운영 리포트'],
+    title: '사업자 블로그 컨설팅',
+    desc: '직접 가게를 운영해 본 경험으로, 사장님이 블로그를 직접 운영할 수 있도록 방향을 잡아 드립니다.',
+    note: '블로그 대행이 필요한 사업자분은 별도로 문의해 주세요.',
+    href: '/services/business',
   },
 ]
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="border-t border-border bg-white py-20 md:py-28">
+    <section id="services" aria-labelledby="services-title" className="bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <SectionLabel index="02" label="Our Services" />
-            <h2
-              id="services-title"
-              className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
-            >
-              같은 블로그 대행이라도,
-              <br />
-              <span className="text-brand">해결해야 할 문제는 다릅니다.</span>
-            </h2>
-          </div>
-          <p className="max-w-sm leading-relaxed text-muted-foreground">
-            고객이 찾아오는 이유도, 선택을 결정하는 기준도 업종마다 다릅니다. 고다 에이전시는 사업의 특성과 고객의 검색 의도를 분석해 필요한 콘텐츠 전략을 설계합니다.
-          </p>
+        <Reveal className="max-w-3xl">
+          <SectionLabel index="01" label="Services" />
+          <h2
+            id="services-title"
+            className="mt-5 text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
+          >
+            고다가 하는 일
+          </h2>
         </Reveal>
 
-        <ul className="mt-12 border-t-2 border-ink md:mt-16">
-          {services.map((s, i) => (
-            <Reveal
-              as="li"
-              key={s.no}
-              delay={i * 80}
-              className="group grid gap-3 border-b border-border py-8 md:grid-cols-12 md:items-baseline md:gap-6 md:py-10"
-            >
-              <span className="text-sm font-bold text-ink md:col-span-1">{s.no}</span>
-              <div className="md:col-span-4">
-                <h3 className="text-xl font-bold md:text-2xl">
-                  {s.title}
-                </h3>
-                <p className="mt-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  {s.en}
-                </p>
-              </div>
-              <p className="leading-relaxed text-muted-foreground md:col-span-4">{s.desc}</p>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-ink md:col-span-3 md:justify-end">
-                {s.tags.map((t) => (
-                  <li key={t}>#{t}</li>
-                ))}
-              </ul>
+        <Reveal delay={80} className="mt-10 border-2 border-ink bg-white p-6 md:mt-14 md:p-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="bg-brand px-2.5 py-1 text-xs font-bold text-white">메인 서비스</span>
+            <span className="text-sm font-medium text-muted-foreground">
+              변호사 · 법무법인 · 병원 · 한의원 · 세무 · 노무
+            </span>
+          </div>
+          <h3 className="mt-5 text-2xl font-bold tracking-tight md:text-[2rem]">전문직 마케팅 대행</h3>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground md:text-lg">
+            어려운 전문 정보를 의뢰인이 이해하는 언어로 바꾸고, 대표님의 경험과 일하는 방식을 콘텐츠로 쌓습니다.
+            <br className="hidden md:block" /> 블로그만으로도 충분합니다. 원하시면 영상과 숏폼까지 함께 운영합니다.
+          </p>
+
+          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+            {channels.map((c) => (
+              <li key={c.name} className="border border-border px-5 py-4">
+                <p className="text-lg font-bold text-ink">{c.name}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{c.note}</p>
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/services/professional"
+            className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-ink underline-offset-4 hover:text-brand hover:underline"
+          >
+            전문직 마케팅 자세히 보기
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
+
+        <div className="mt-4 grid gap-4">
+          {subServices.map((s, i) => (
+            <Reveal key={s.title} delay={160 + i * 80} className="flex flex-col border border-border bg-white p-6 md:p-8">
+              <h3 className="text-xl font-bold">{s.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{s.desc}</p>
+              {s.note && <p className="mt-3 text-sm font-medium text-ink">{s.note}</p>}
+              <Link
+                href={s.href}
+                className="mt-6 inline-flex items-center gap-2 self-start text-[15px] font-semibold text-ink underline-offset-4 hover:text-brand hover:underline"
+              >
+                자세히 보기
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </Reveal>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )

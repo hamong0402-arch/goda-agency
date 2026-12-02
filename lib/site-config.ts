@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: 'GODA AGENCY',
   nameKo: '고다 에이전시',
-  tagline: '사업의 강점을 고객의 선택으로 연결하는 콘텐츠 마케팅 에이전시',
+  tagline: '전문직의 상담 문의를 만드는 콘텐츠 마케팅 에이전시',
   description:
-    '고다 에이전시는 일반 사업자와 전문직의 블로그 문제를 진단하고 검색 전략, 콘텐츠 기획과 운영, 데이터 분석을 연결하는 콘텐츠 마케팅 에이전시입니다.',
+    '고다 에이전시는 변호사·법무법인·병원 등 전문직의 블로그를 운영하고, 유튜브·스레드까지 연결해 상담 문의와 수임으로 이어지는 콘텐츠를 만듭니다.',
   /**
    * 상담 문의 링크. 실제 상담 채널(카카오톡 채널, 폼, 이메일 등)이 준비되면
    * 이 값을 URL로 교체하세요. null이면 버튼은 '준비 중' 상태로 표시됩니다.
@@ -38,27 +38,20 @@ export type HeaderMenuItem = {
 }
 
 export const headerMenu: HeaderMenuItem[] = [
-  { label: '고다는 누구인가', href: '/#about' },
-  { label: '블로그 진단·설계', href: '/diagnosis' },
-  {
-    label: '블로그 대행',
-    href: null,
-    children: [
-      { label: '전문직 블로그 대행', href: '/services/professional', plannedHref: '/services/professional' },
-      { label: '사업자 블로그 대행', href: '/services/business', plannedHref: '/services/business' },
-    ],
-  },
+  { label: '전문직 마케팅', href: '/services/professional' },
+  { label: '사업자 컨설팅', href: '/services/business' },
+  // 블로그 강의는 별도 사이트(AI 툴 + 강의)로 분리 예정: { label: '블로그 강의', href: '/education' },
   { label: '운영 사례', href: '/#portfolio' },
-  { label: '블로그 교육', href: '/education' },
-  { label: '칼럼', href: '/column' },
-  { label: '상담 신청', href: '/#contact', highlight: true },
+  { label: '고다 소개', href: '/#about' },
+  // 칼럼은 글이 올라오면 다시 추가: { label: '칼럼', href: '/column' },
+  { label: '상담 신청', href: 'https://naver.me/GZ6BF43a', highlight: true },
 ]
 
-export const navItems = [
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'why', label: 'Why GODA' },
-  { id: 'process', label: 'Process' },
-  { id: 'portfolio', label: 'Portfolio' },
-  { id: 'contact', label: 'Contact' },
+/** 푸터 메뉴. 다른 페이지에서도 동작하도록 '/#섹션' 경로를 씁니다. */
+export const footerLinks = [
+  { href: '/#services', label: '서비스' },
+  { href: '/#portfolio', label: '운영 사례' },
+  { href: '/#process', label: '진행 방식' },
+  { href: '/#about', label: '고다 소개' },
+  { href: '/#contact', label: '상담 신청' },
 ] as const
