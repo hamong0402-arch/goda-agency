@@ -1,4 +1,35 @@
-# 이전 기간 동안 넷리파이도 같은 정적 사이트를 내보냅니다. Cloudflare 이전이 끝나면 지워도 됩니다.
+# 사이트 본체는 GitHub Pages(godaagency.com)로 옮깁니다.
+# 넷리파이는 .co.kr 주소와 예전 netlify.app 주소를 godaagency.com 으로 넘기는 역할만 합니다.
 [build]
   command = "npm run build"
   publish = "out"
+
+[[redirects]]
+  from = "https://godaagency.co.kr/*"
+  to = "https://godaagency.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://godaagency.co.kr/*"
+  to = "https://godaagency.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.godaagency.co.kr/*"
+  to = "https://godaagency.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.godaagency.co.kr/*"
+  to = "https://godaagency.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://goda-agency.netlify.app/*"
+  to = "https://godaagency.com/:splat"
+  status = 301
+  force = true
