@@ -45,7 +45,7 @@ export const headerMenu: HeaderMenuItem[] = [
   { label: '운영 사례', href: '/#portfolio' },
   { label: '고다 소개', href: '/#about' },
   // 칼럼은 글이 올라오면 다시 추가: { label: '칼럼', href: '/column' },
-  { label: '상담 신청', href: 'https://naver.me/GZ6BF43a', highlight: true },
+  { label: '카톡 상담 신청', href: 'https://open.kakao.com/o/s7CUhc8h', highlight: true },
 ]
 
 /** 푸터 메뉴. 다른 페이지에서도 동작하도록 '/#섹션' 경로를 씁니다. */

@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { NavDropdown } from '@/components/nav-dropdown'
-import { headerMenu, siteConfig } from '@/lib/site-config'
+import { headerMenu } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 const primaryItems = headerMenu.filter((item) => !item.highlight)
@@ -16,9 +15,6 @@ const ctaExternal = ctaItem?.href?.startsWith('http')
   : {}
 
 export function SiteHeader() {
-  // 사업자 페이지에서는 상담 신청 버튼을 사업자 신청서로 연결합니다.
-  const isBusiness = usePathname()?.startsWith('/services/business')
-  const ctaHref = isBusiness ? siteConfig.businessContactUrl : ctaItem?.href
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [mobileSubOpen, setMobileSubOpen] = useState<string | null>(null)
@@ -91,7 +87,7 @@ export function SiteHeader() {
             {ctaItem?.href && (
               <li className="ml-1">
                 <Link
-                  href={ctaHref ?? ctaItem.href}
+                  href={ctaItem.href}
                   {...ctaExternal}
                   className="inline-flex h-10 items-center bg-brand px-5 text-[15px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-strong"
                 >
@@ -205,7 +201,7 @@ export function SiteHeader() {
         </ul>
         {ctaItem?.href && (
           <Link
-            href={ctaHref ?? ctaItem.href}
+            href={ctaItem.href}
             {...ctaExternal}
             onClick={close}
             className="mt-8 flex h-14 w-full items-center justify-center bg-brand text-base font-semibold text-white transition-colors hover:bg-brand-strong"
