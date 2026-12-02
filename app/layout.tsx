@@ -12,6 +12,8 @@ const pretendard = localFont({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://godaagency.com'),
+  alternates: { canonical: './' },
   title: {
     default: '고다 에이전시 | 전문직 브랜드 마케팅 에이전시',
     template: '%s | 고다 에이전시',
