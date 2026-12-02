@@ -7,6 +7,8 @@ const highlights = [
   { value: '카카오톡', label: '초안 검토·소통' },
 ]
 
+const includes = ['최초 네이버 플레이스 점검', '월간 운영 리포트', '초안 수정 글마다 3회']
+
 const steps = [
   {
     when: '상담 신청',
@@ -30,12 +32,12 @@ const steps = [
     when: '촬영 다음 날 ~ 1개월차',
     title: '발행 시작 · 첫 달 30편',
     goda: '촬영 다음 날부터 바로 발행합니다. 첫 달은 30편을 발행해 검색 접점을 빠르게 만듭니다.',
-    client: '카카오톡으로 초안을 확인하고 의견을 주세요. 검토 횟수 제한은 없습니다.',
+    client: '카카오톡으로 초안을 확인하고 의견을 주세요. 초안 수정은 글마다 3회까지 가능합니다.',
   },
   {
     when: '2개월차 ~',
     title: '월 20편 운영 · 방향 조정',
-    goda: '매달 20편을 발행하고, 유입 키워드와 콘텐츠별 반응을 확인해 다음 달 주제를 조정합니다.',
+    goda: '매달 20편을 발행하고, 월간 리포트로 유입 키워드와 콘텐츠별 반응을 공유한 뒤 다음 달 주제를 조정합니다.',
     client: '카카오톡으로 필요한 내용만 확인해 주세요.',
   },
   {
@@ -72,6 +74,18 @@ export function Process() {
             </div>
           ))}
         </dl>
+
+        <div className="mt-8 bg-secondary px-6 py-5">
+          <p className="text-sm font-semibold text-muted-foreground">기본으로 포함됩니다</p>
+          <ul className="mt-3 grid gap-2 text-[15px] font-medium text-ink sm:grid-cols-3">
+            {includes.map((item) => (
+              <li key={item} className="flex gap-2">
+                <span className="text-brand">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <ol className="mt-10 md:mt-14">
           {steps.map((step, i) => (

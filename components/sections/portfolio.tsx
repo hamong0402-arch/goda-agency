@@ -60,7 +60,7 @@ const professionalCases: Case[] = [
 
 const businessCases = [
   { title: '동네 상권 요식업', channels: '플레이스 3년 10개월', result: '리뷰 5,000개', own: true },
-  { title: '지역 요식업', channels: '플레이스 콘텐츠', result: '유입 지표 731 → 2,895' },
+  { title: '지역 요식업', channels: '플레이스 콘텐츠', result: '플레이스 유입 731 → 2,895' },
   { title: '수도권 돌사진 스튜디오', channels: '블로그 + 인스타그램', result: '예약 건수 월 5배' },
 ]
 

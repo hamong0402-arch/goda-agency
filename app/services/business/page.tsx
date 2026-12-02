@@ -2,6 +2,30 @@ import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { siteConfig } from "@/lib/site-config"
+import { Faq } from "@/components/faq"
+
+const faq = [
+  {
+    q: "어떤 상품을 골라야 할지 모르겠어요.",
+    a: "신청서에서 '아직 결정 못함'을 선택해 주세요. 신청 내용을 검토해 가게 상황에 맞는 상품을 안내해 드립니다. 신청서 검토는 무료입니다.",
+  },
+  {
+    q: "가격에 부가세가 포함되어 있나요?",
+    a: "표시된 가격은 부가세 별도입니다.",
+  },
+  {
+    q: "직접 만나서 컨설팅하나요?",
+    a: "컨설팅과 코칭은 비대면으로 진행합니다. 1개월 운영 코칭은 4주간 카카오톡으로 함께합니다.",
+  },
+  {
+    q: "글을 대신 써 주지는 않나요?",
+    a: "사업자 컨설팅은 사장님이 직접 운영할 수 있도록 방향을 잡아 드리는 서비스입니다. 블로그 대행이 필요하시면 카카오톡이나 신청서로 따로 문의해 주세요. 업종과 상황을 보고 가능 여부를 안내해 드립니다.",
+  },
+  {
+    q: "컨설팅을 받으면 손님이 바로 늘어나나요?",
+    a: "결과를 보장하지는 않습니다. 블로그는 글이 쌓이면서 효과가 나타나기 때문에, 혼자서도 꾸준히 운영할 수 있는 구조를 잡아 드리는 데 집중합니다.",
+  },
+]
 
 export const metadata: Metadata = {
   title: "사업자 블로그 컨설팅",
@@ -93,7 +117,7 @@ const steps = [
 
 const cases = [
   { title: "동네 상권 요식업", channels: "네이버 플레이스 3년 10개월", result: "리뷰 5,000개", own: true },
-  { title: "지역 요식업", channels: "플레이스 콘텐츠", result: "유입 지표 731 → 2,895" },
+  { title: "지역 요식업", channels: "플레이스 콘텐츠", result: "플레이스 유입 731 → 2,895" },
   { title: "수도권 돌사진 스튜디오", channels: "블로그 + 인스타그램", result: "예약 건수 월 5배" },
 ]
 
@@ -277,6 +301,8 @@ export default function BusinessServicePage() {
             </p>
           </div>
         </section>
+
+        <Faq items={faq} className="bg-secondary" />
 
         <section className="bg-ink py-20 text-white md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">

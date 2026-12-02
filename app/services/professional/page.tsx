@@ -4,6 +4,38 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { siteConfig } from "@/lib/site-config"
 import { Process } from "@/components/sections/process"
+import { Faq } from "@/components/faq"
+
+const faq = [
+  {
+    q: "비용은 얼마인가요?",
+    a: "분야와 지역, 함께 운영할 채널에 따라 달라져 상담 때 안내해 드립니다. 최초 블로그 진단은 무료입니다.",
+  },
+  {
+    q: "최소 계약 기간이 있나요?",
+    a: "최소 3개월입니다. 블로그 글은 쌓이면서 검색 결과에 자리를 잡기 때문에, 노출과 문의 변화는 보통 2~3개월 이후부터 확인됩니다.",
+  },
+  {
+    q: "대표님이 따로 시간을 많이 내야 하나요?",
+    a: "별도 인터뷰는 없습니다. 계약 후 보내 드리는 자료 요청서를 채워 주시고, 사진 촬영 일정만 맞춰 주시면 됩니다. 이후에는 카카오톡으로 초안만 확인해 주세요.",
+  },
+  {
+    q: "글 내용이 마음에 들지 않으면 수정할 수 있나요?",
+    a: "네. 발행 전 카카오톡으로 초안을 보내 드리며, 초안 수정은 글마다 3회까지 가능합니다.",
+  },
+  {
+    q: "변호사·의료 광고 규정은 괜찮나요?",
+    a: "직역별 광고 규정을 확인하며 작성합니다. 모든 글은 발행 전에 대표님께서 초안을 확인하실 수 있습니다.",
+  },
+  {
+    q: "성과를 보장하나요?",
+    a: "성과를 보장하지는 않습니다. 대신 매달 월간 리포트로 유입 키워드와 글별 반응을 공유하고, 결과를 보고 다음 달 운영 방향을 다시 설계합니다.",
+  },
+  {
+    q: "블로그 말고 플레이스도 봐 주나요?",
+    a: "운영 시작 시 네이버 플레이스를 한 번 점검해, 블로그와 함께 상담으로 이어지도록 개선할 부분을 정리해 드립니다.",
+  },
+]
 
 export const metadata: Metadata = {
   title: "전문직 마케팅 대행",
@@ -355,6 +387,8 @@ export default function ProfessionalServicePage() {
             </p>
           </div>
         </section>
+
+        <Faq items={faq} className="bg-white" />
 
         <section className="bg-[#191919] py-20 text-white md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
