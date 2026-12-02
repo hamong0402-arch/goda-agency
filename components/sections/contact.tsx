@@ -1,47 +1,58 @@
-import { ContactButton } from '@/components/contact-button'
 import { Reveal } from '@/components/reveal'
 import { siteConfig } from '@/lib/site-config'
+
+const paths = [
+  {
+    who: '변호사 · 병원 · 세무 · 노무',
+    title: '전문직 블로그 대행',
+    desc: '지금 블로그가 상담 문의로 이어지는 구조인지 진단해 드립니다.',
+    note: '최초 진단 무료 · 영업일 7일 이내 회신',
+    label: '전문직 블로그 진단 신청 →',
+    href: siteConfig.contactUrl,
+  },
+  {
+    who: '가게 · 매장 사장님',
+    title: '사업자 블로그 컨설팅',
+    desc: '사장님이 직접 운영할 수 있도록 블로그와 플레이스의 방향을 잡아 드립니다.',
+    note: '신청서 검토 무료 · 영업일 7일 이내 회신',
+    label: '사업자 블로그 컨설팅 신청 →',
+    href: siteConfig.businessContactUrl,
+  },
+]
+
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-b border-white/10 bg-ink py-20 text-white md:py-28">
-      <Reveal className="mx-auto grid max-w-7xl gap-8 px-5 md:px-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal>
           <h2
             id="contact-title"
             className="text-[1.75rem] leading-snug font-bold tracking-tight text-balance text-white md:text-[2.75rem] md:leading-[1.3]"
           >
-            다음 상담 문의는,
-            <br className="hidden sm:block" /> <span className="text-brand">설계된 블로그에서 시작됩니다.</span>
+            글을 더 쓰기 전에,
+            <br className="hidden sm:block" /> <span className="text-brand">구조부터 바로잡습니다.</span>
           </h2>
-          <p className="mt-5 max-w-lg leading-relaxed text-white/70 md:text-lg">
-            글을 더 쓰기 전에, 지금 블로그의 구조부터 진단해 드립니다.
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-white/85">
-            <li>✓ 최초 진단 무료</li>
-            <li>✓ 영업일 7일 이내 회신</li>
-            <li>✓ 계약 권유 없이 진단만 받으셔도 됩니다</li>
-          </ul>
-        </div>
-        <div className="lg:col-span-4 lg:justify-self-end">
-  <div className="flex flex-col gap-3">
-    {siteConfig.contactUrl && (
-      <ContactButton
-        label="블로그 진단·상담 신청하기"
-        className="w-full sm:w-auto"
-      />
-    )}
+        </Reveal>
 
-    <a
-      href={siteConfig.kakaoUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex min-h-13 items-center justify-center border border-white/50 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black"
-    >
-      카카오톡으로 간편 문의하기
-    </a>
-  </div>
-</div>
-      </Reveal>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {paths.map((p, i) => (
+            <Reveal key={p.title} delay={i * 80} className="flex flex-col border border-white/20 p-7 md:p-8">
+              <p className="text-sm font-semibold text-brand">{p.who}</p>
+              <h3 className="mt-2 text-2xl font-bold text-white">{p.title}</h3>
+              <p className="mt-3 leading-relaxed text-white/70">{p.desc}</p>
+              <p className="mt-5 text-sm text-white/60">{p.note}</p>
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex justify-center bg-brand px-6 py-4 font-semibold text-white transition-colors hover:bg-brand-strong md:self-start"
+              >
+                {p.label}
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

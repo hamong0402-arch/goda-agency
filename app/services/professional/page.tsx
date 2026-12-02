@@ -3,6 +3,7 @@ import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { siteConfig } from "@/lib/site-config"
+import { Process } from "@/components/sections/process"
 
 export const metadata: Metadata = {
   title: "전문직 마케팅 대행",
@@ -203,6 +204,8 @@ export default function ProfessionalServicePage() {
             </div>
           </div>
         </section>
+
+        <Process />
 
         <section className="bg-[#191919] py-20 text-white md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">

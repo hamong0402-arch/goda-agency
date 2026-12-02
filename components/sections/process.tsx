@@ -48,20 +48,19 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-secondary py-20 md:py-28">
+    <section id="process" aria-labelledby="process-title" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-2xl">
           <h2
             id="process-title"
             className="text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
           >
-            계약부터 성과까지,
+            전문직 블로그 대행,
             <br />
-            <span className="text-brand">모든 과정을 미리 공개합니다.</span>
+            <span className="text-brand">계약부터 성과까지 미리 공개합니다.</span>
           </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground md:text-lg">
             언제 무엇이 진행되는지, 대표님께서 준비하실 것은 무엇인지 처음부터 명확하게 안내합니다.
-            <span className="mt-1 block text-sm">전문직 블로그 대행 기준</span>
           </p>
         </Reveal>
 
@@ -90,7 +89,7 @@ export function Process() {
                 <h3 className="text-lg leading-snug font-bold md:text-xl">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{step.goda}</p>
               </div>
-              <div className="bg-white px-5 py-4 md:self-start">
+              <div className="bg-secondary px-5 py-4 md:self-start">
                 <p className="text-xs font-semibold text-muted-foreground">대표님이 하실 일</p>
                 <p className="mt-1 text-[15px] leading-relaxed font-medium text-ink">{step.client}</p>
               </div>

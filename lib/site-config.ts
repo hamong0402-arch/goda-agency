@@ -52,7 +52,7 @@ export const headerMenu: HeaderMenuItem[] = [
 export const footerLinks = [
   { href: '/#services', label: '서비스' },
   { href: '/#portfolio', label: '운영 사례' },
-  { href: '/#process', label: '진행 방식' },
+  { href: '/services/professional#process', label: '진행 방식' },
   { href: '/#about', label: '고다 소개' },
   { href: '/#contact', label: '상담 신청' },
 ] as const

@@ -117,6 +117,65 @@
   opacity: 1;
   transform: none;
 }
+/* 칼럼 본문 (마크다운) */
+.column-body {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.column-body > * + * {
+  margin-top: 1.25em;
+}
+.column-body h2 {
+  margin-top: 2.4em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.column-body h3 {
+  margin-top: 2em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.column-body strong {
+  font-weight: 700;
+}
+.column-body a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.column-body ul,
+.column-body ol {
+  padding-left: 1.4em;
+}
+.column-body ul {
+  list-style: disc;
+}
+.column-body ol {
+  list-style: decimal;
+}
+.column-body li + li {
+  margin-top: 0.4em;
+}
+.column-body blockquote {
+  border-left: 4px solid var(--brand);
+  background: var(--secondary);
+  padding: 1em 1.25em;
+  font-weight: 600;
+}
+.column-body img {
+  width: 100%;
+  height: auto;
+}
+.column-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5em 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
