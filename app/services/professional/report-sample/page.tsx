@@ -23,7 +23,7 @@ import { ProDiagnosisTiers } from '@/components/pro-diagnosis-tiers'
 export const metadata: Metadata = {
   title: '전문직 블로그 진단 리포트 샘플',
   description:
-    '고다 에이전시의 전문직 블로그 진단 리포트를 가상의 법률사무소로 만든 예시입니다. 무료 사전 진단에서 드리는 항목과 계약 후 정밀 진단에서 드리는 항목을 함께 보여 드립니다.',
+    '고다 에이전시의 전문직 블로그 진단 리포트를 가상의 법률사무소로 만든 예시입니다. 무료 사전 진단에서 드리는 항목과 계약 후 고다 에이전시가 드리는 항목을 함께 보여 드립니다.',
 }
 
 const profile = [
@@ -226,8 +226,8 @@ export default function ProfessionalReportSamplePage() {
             </p>
             <p className="text-muted-foreground">
               <strong className="text-ink">&lsquo;무료 진단 포함&rsquo;</strong> 표시가 있는 항목은 진단을 신청하시면
-              계약 전에 무료로 드립니다(영업일 기준 7일 이내). 나머지 항목은 계약 후 글을 쓰기 전에 드리는 정밀 진단에
-              들어갑니다. 실제 리포트에는 검색 결과 화면, 블로그 제목 목록, 플레이스 화면 같은 분석 근거 자료가 함께
+              계약 전에 무료로 드립니다(영업일 기준 7일 이내). 나머지 항목은 계약 후 고다 에이전시가 글을 쓰기 전에
+              드립니다. 실제 리포트에는 검색 결과 화면, 블로그 제목 목록, 플레이스 화면 같은 분석 근거 자료가 함께
               들어갑니다.
             </p>
           </ReportDisclaimer>
@@ -302,8 +302,8 @@ export default function ProfessionalReportSamplePage() {
                 ))}
               </ul>
               <Note>
-                무료 사전 진단에서는 핵심 문제점 3가지와 개선 방향을 드리고, 7가지 항목 전체 진단은 계약 후 정밀 진단에서
-                드립니다.
+                무료 사전 진단에서는 핵심 문제점 3가지와 개선 방향을 드리고, 7가지 항목 전체 진단은 계약 후 고다
+                에이전시가 드립니다.
               </Note>
             </section>
 
@@ -348,8 +348,8 @@ export default function ProfessionalReportSamplePage() {
                 합니다. 지금 블로그에는 이러한 검색 의도를 반영한 글이 부족합니다.
               </p>
               <Note>
-                무료 사전 진단의 이 항목은 제목 구조 분석입니다. 주요 키워드의 실제 검색 노출 확인은 계약 후 정밀
-                진단에서 진행합니다. 이 샘플은 실제 검색량이나 검색 순위를 조사한 결과가 아닙니다.
+                무료 사전 진단의 이 항목은 제목 구조 분석입니다. 주요 키워드의 실제 검색 노출 확인은 계약 후 고다
+                에이전시가 진행합니다. 이 샘플은 실제 검색량이나 검색 순위를 조사한 결과가 아닙니다.
               </Note>
             </section>
 
@@ -568,10 +568,10 @@ export default function ProfessionalReportSamplePage() {
               </SectionTitle>
               <ul className="mt-6 space-y-3">
                 {titleFixes.map((t, i) => (
-                  <TitleFix key={t.before} {...t} tag={i < 3 ? '무료 진단 포함' : '정밀 진단'} />
+                  <TitleFix key={t.before} {...t} tag={i < 3 ? '무료 진단 포함' : '계약 후 제공'} />
                 ))}
               </ul>
-              <Note>무료 사전 진단에서는 제목 개선 예시 3개를 드리고, 나머지는 계약 후 정밀 진단에서 드립니다.</Note>
+              <Note>무료 사전 진단에서는 제목 개선 예시 3개를 드리고, 나머지는 계약 후 고다 에이전시가 드립니다.</Note>
             </section>
 
             <section>
@@ -680,7 +680,7 @@ export default function ProfessionalReportSamplePage() {
             <h2 className="text-xl font-bold text-ink md:text-2xl">진단은 이렇게 진행됩니다</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
               진단을 신청하시면 &lsquo;무료 진단 포함&rsquo; 항목을 먼저 드립니다. 나머지 항목은 계약 후 운영을 시작하기
-              전에 정밀 진단으로 드립니다.
+              전에 고다 에이전시가 드립니다.
             </p>
             <div className="mt-6">
               <ProDiagnosisTiers current />
