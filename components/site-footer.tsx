@@ -4,6 +4,7 @@ import { footerLinks, siteConfig } from '@/lib/site-config'
 export function SiteFooter() {
   const { company } = siteConfig
   const info = [
+    ['상호', siteConfig.nameKo],
     ['대표', company.representative],
     ['사업자등록번호', company.businessNumber],
     ['주소', company.address],
