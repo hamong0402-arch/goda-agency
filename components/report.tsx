@@ -89,7 +89,15 @@ export function Profile({ rows }: { rows: string[][] }) {
 }
 
 /** 가로 막대 분포. 가장 큰 값은 주황, 0은 주황 숫자로 표시 */
-export function BarList({ items, unit = '편' }: { items: { label: string; count: number }[]; unit?: string }) {
+export function BarList({
+  items,
+  unit = '편',
+  pct = false,
+}: {
+  items: { label: string; count: number }[]
+  unit?: string
+  pct?: boolean
+}) {
   const total = items.reduce((s, c) => s + c.count, 0)
   const max = Math.max(...items.map((m) => m.count))
   return (
@@ -101,6 +109,11 @@ export function BarList({ items, unit = '편' }: { items: { label: string; count
             <span className={`shrink-0 font-bold ${c.count === 0 ? 'text-brand' : 'text-ink'}`}>
               {c.count}
               {unit}
+              {pct && (
+                <span className="ml-1.5 font-medium text-muted-foreground">
+                  {Math.round((c.count / total) * 1000) / 10}%
+                </span>
+              )}
             </span>
           </div>
           <div className="mt-1 h-2.5 bg-secondary">
