@@ -146,7 +146,7 @@ export function BarList({
   )
 }
 
-const weakWords = ['없음', '부족', '전화만', '미연동']
+const weakWords = ['없음', '부족', '전화만', '미연동', '일부', '공통 문구']
 
 export function CompareTable({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
@@ -186,9 +186,23 @@ export function CompareTable({ head, rows }: { head: string[]; rows: string[][] 
   )
 }
 
-export function TitleFix({ before, after, why }: { before: string; after: string; why?: string }) {
+export function TitleFix({
+  before,
+  after,
+  why,
+  tag,
+}: {
+  before: string
+  after: string
+  why?: string
+  /** 예: '무료 진단 포함', '정밀 진단' */
+  tag?: string
+}) {
   return (
     <li className="border border-border p-4">
+      {tag && (
+        <p className="mb-2 inline-block bg-secondary px-2 py-0.5 text-xs font-semibold text-muted-foreground">{tag}</p>
+      )}
       <p className="text-sm text-muted-foreground line-through decoration-muted-foreground/50">{before}</p>
       <p className="mt-1.5 flex gap-2 font-semibold leading-snug text-ink">
         <span className="text-brand">→</span>

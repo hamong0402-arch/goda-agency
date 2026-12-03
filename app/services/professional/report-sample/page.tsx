@@ -34,7 +34,7 @@ const profile = [
   ['누적 게시글', '320편'],
   ['월평균 발행', '20편'],
   ['월평균 방문', '3,200회'],
-  ['월평균 상담 문의', '1건'],
+  ['월평균 상담 문의', '1건 (대표 변호사 제공 자료)'],
   ['방문 대비 상담 문의 비율', '약 0.03%'],
 ]
 
@@ -103,12 +103,47 @@ const keywordTree = [
 const compareHead = ['분석 항목', '진단 사무소', 'A사무소', 'B사무소', 'C사무소']
 const competitorRows = [
   ['월평균 발행량', '20편', '15편', '25편', '10편'],
-  ['세부 사건 키워드 글', '부족', '충분', '보통', '충분'],
-  ['사건 대응 사례', '부족', '충분', '보통', '충분'],
-  ['변호사의 판단 기준', '없음', '있음', '없음', '있음'],
+  ['대형 키워드 활용', '높음', '높음', '보통', '보통'],
+  ['세부 사건 키워드', '부족', '충분', '보통', '충분'],
+  ['지역 결합 키워드', '일부', '충분', '충분', '일부'],
+  ['수사 단계별 콘텐츠', '부족', '충분', '부족', '충분'],
+  ['플랫폼별 사건 콘텐츠', '없음', '있음', '없음', '있음'],
+  ['의뢰인 질문형 콘텐츠', '부족', '충분', '보통', '충분'],
+  ['대표 변호사의 전문성 · 신뢰 콘텐츠', '없음', '있음', '없음', '있음'],
   ['업무 분야별 카테고리', '없음', '있음', '있음', '있음'],
-  ['상담 절차 · 비용 안내', '없음', '있음', '일부', '있음'],
-  ['변호사 얼굴 · 목소리 노출', '없음', '있음', '없음', '있음'],
+  ['상담 유도 문구', '공통 문구', '사건별 맞춤', '공통 문구', '사건별 맞춤'],
+]
+
+const keywordParts = [
+  { kind: '사건', items: ['통매음', '명예훼손', '사기'], pick: '통매음' },
+  { kind: '장소', items: ['지하철', '술자리', '직장'] },
+  { kind: '플랫폼', items: ['카카오톡', '게임', '소개팅 어플'], pick: '소개팅 어플' },
+  { kind: '의뢰인의 상황', items: ['초범', '합의', '고소당함'] },
+  { kind: '수사 단계', items: ['경찰조사', '포렌식', '약식기소'], pick: '경찰조사' },
+  { kind: '지역', items: ['강남', '수원', '관할 경찰서'] },
+]
+
+const coreProblems = [
+  { area: '키워드 전략', fix: '대형 키워드 아래의 세부 사건과 의뢰인의 상황으로 키워드를 넓힙니다.' },
+  { area: '변호사 차별화', fix: '사건을 볼 때의 판단 기준과 대응 과정을 보여 주는 글을 쌓습니다.' },
+  { area: '상담 전환', fix: '모든 글 끝에 상담 절차와 문의 방법을 사건에 맞게 안내합니다.' },
+]
+
+const metricsGoda = [
+  ['콘텐츠 발행량', '계획 대비 실행 여부'],
+  ['블로그 방문자', '전체 유입 변화'],
+  ['검색 유입 키워드', '새로운 검색 접점 확인'],
+  ['업무 분야별 조회수', '잠재 의뢰인의 관심 분야'],
+  ['주요 키워드 검색 노출', '검색 접점 변화'],
+  ['플레이스 유입', '사무소에 대한 관심 변화'],
+]
+
+const metricsClient = [
+  ['상담 문의 건수', '실제 문의 발생'],
+  ['블로그를 통한 상담 건수', '콘텐츠의 상담 기여도'],
+  ['대면 상담 건수', '문의 이후 진행 상황'],
+  ['사건 수임 건수', '최종 결과'],
+  ['문의 사건 유형', '다음 달 콘텐츠 방향'],
 ]
 
 const worries = [
@@ -217,6 +252,10 @@ export default function ProfessionalReportSamplePage() {
                 모든 정보와 수치는 가상 설정입니다. 상담 문의 비율은 가상의 방문 3,200회와 문의 1건으로 계산한 값으로,
                 실제 사무소의 전환율과는 다릅니다.
               </Note>
+              <Note>
+                방문자 수는 블로그 관리자 통계, 상담 문의 건수는 대표 변호사님이 제공한 자료를 기준으로 합니다. 자료를
+                제공받지 못한 항목은 임의로 추정하지 않고 &lsquo;자료 미제공&rsquo;으로 표시합니다.
+              </Note>
             </section>
 
             <section>
@@ -230,7 +269,28 @@ export default function ProfessionalReportSamplePage() {
               <p className="mt-3 leading-relaxed text-ink">
                 지금 필요한 것은 발행량을 늘리는 것이 아니라, 키워드와 콘텐츠 방향을 다시 설계하는 것입니다.
               </p>
-              <ul className="mt-6 divide-y divide-border border-y border-border">
+              <Label brand>핵심 문제점 3가지와 개선 방향</Label>
+              <ol className="mt-3 space-y-3">
+                {coreProblems.map((c, i) => (
+                  <li key={c.area} className="flex gap-3 border-2 border-brand p-4">
+                    <span className="flex size-7 shrink-0 items-center justify-center bg-brand text-sm font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="font-bold text-ink">{c.area}</p>
+                      <p className="mt-0.5 text-[15px] leading-relaxed text-muted-foreground">
+                        {summary.find((s) => s.area === c.area)?.line}
+                      </p>
+                      <p className="mt-2 flex gap-2 text-[15px] leading-relaxed text-ink">
+                        <span className="text-brand">→</span>
+                        <span>{c.fix}</span>
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <Label>전체 진단 항목 7가지</Label>
+              <ul className="mt-3 divide-y divide-border border-y border-border">
                 {summary.map((s) => (
                   <li key={s.area} className="flex items-start gap-3 py-3">
                     <Badge level={s.level} />
@@ -241,6 +301,10 @@ export default function ProfessionalReportSamplePage() {
                   </li>
                 ))}
               </ul>
+              <Note>
+                무료 사전 진단에서는 핵심 문제점 3가지와 개선 방향을 드리고, 7가지 항목 전체 진단은 계약 후 정밀 진단에서
+                드립니다.
+              </Note>
             </section>
 
             <section>
@@ -273,23 +337,27 @@ export default function ProfessionalReportSamplePage() {
               <SectionTitle no="04" level="보완" free>
                 검색 노출 및 키워드 활용 현황
               </SectionTitle>
-              <Label>지금 블로그 제목</Label>
+              <Label>제목 구조 분석 · 지금 블로그 제목</Label>
               <Bullets items={currentTitles} />
               <p className="mt-4 leading-relaxed text-ink">
                 &lsquo;형사전문변호사&rsquo;, &lsquo;이혼전문변호사&rsquo;처럼 수많은 사무소가 함께 쓰는 대형 키워드와
-                조문 이름에 몰려 있습니다. 같은 말로 경쟁하는 글이 많아, 이 사무소만의 글로 읽히기 어렵습니다.
+                범죄명 및 법률 용어에 몰려 있습니다. 같은 말로 경쟁하는 글이 많아, 이 사무소만의 글로 읽히기 어렵습니다.
               </p>
               <p className="mt-3 leading-relaxed text-ink">
                 의뢰인은 범죄명뿐 아니라 사건이 일어난 장소, 이용한 플랫폼, 당시의 구체적인 상황을 조합해 검색하기도
                 합니다. 지금 블로그에는 이러한 검색 의도를 반영한 글이 부족합니다.
               </p>
-              <Note>실제 검색량이나 검색 순위를 조사한 결과가 아닌, 제목 구성으로 본 진단입니다.</Note>
+              <Note>
+                무료 사전 진단의 이 항목은 제목 구조 분석입니다. 주요 키워드의 실제 검색 노출 확인은 계약 후 정밀
+                진단에서 진행합니다. 이 샘플은 실제 검색량이나 검색 순위를 조사한 결과가 아닙니다.
+              </Note>
             </section>
 
             <section>
               <SectionTitle no="05" level="보완">
                 주요 업무 분야별 콘텐츠 분포
               </SectionTitle>
+              <Label>최근 3개월 발행 글 60편, 업무 분야별 분포</Label>
               <BarList items={fieldMix} />
               <Bullets
                 items={[
@@ -326,27 +394,71 @@ export default function ProfessionalReportSamplePage() {
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-center text-sm font-semibold text-brand">↓ 의뢰인의 상황을 반영한 제목</p>
-              <div className="mt-3 border-2 border-brand px-5 py-4">
-                <p className="font-bold leading-snug text-ink">
-                  소개팅 어플 통매음, 만남을 제안하며 보낸 성적인 메시지가 문제가 됐다면
-                </p>
-              </div>
               <p className="mt-5 leading-relaxed text-ink">
                 대형 키워드 하나를 반복하는 대신, 그 아래에 있는 수많은 사건과 의뢰인의 구체적인 상황을 찾아냅니다.
                 지금 블로그에는 이 세부 사건을 다룬 글이 거의 없습니다.
               </p>
-              <Note>실제 검색량을 조사한 결과가 아닌, 키워드 설계 방식을 보여 주는 예시입니다.</Note>
+
+              <Label brand>키워드 조합 방식</Label>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                범죄명 하나로 끝내지 않고, 사건이 일어난 장소와 플랫폼, 의뢰인의 상황, 수사 단계, 지역을 조합해 실제 글
+                제목을 만듭니다.
+              </p>
+              <div className="mt-4 bg-secondary px-5 py-4">
+                <p className="text-xs font-semibold text-muted-foreground">핵심 업무 분야</p>
+                <p className="mt-1 text-lg font-bold text-ink">형사사건</p>
+              </div>
+              <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {keywordParts.map((p) => (
+                  <div key={p.kind} className="border border-border p-3">
+                    <dt className="text-xs font-semibold text-muted-foreground">{p.kind} 키워드</dt>
+                    <dd className="mt-1.5 flex flex-wrap gap-1">
+                      {p.items.map((i) => (
+                        <span
+                          key={i}
+                          className={`px-1.5 py-0.5 text-sm ${
+                            i === p.pick ? 'bg-brand font-bold text-white' : 'bg-secondary text-ink'
+                          }`}
+                        >
+                          {i}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="py-2 text-center text-brand" aria-hidden>
+                ↓
+              </p>
+              <div className="border border-ink px-5 py-3 text-center">
+                <p className="text-xs font-semibold text-muted-foreground">키워드 조합</p>
+                <p className="mt-1 font-bold text-ink">소개팅 어플 + 통매음 + 경찰조사</p>
+              </div>
+              <p className="py-2 text-center text-brand" aria-hidden>
+                ↓
+              </p>
+              <div className="border-2 border-brand px-5 py-4">
+                <p className="text-xs font-semibold text-brand">최종 글 제목</p>
+                <p className="mt-1 font-bold leading-snug text-ink">
+                  소개팅 어플 통매음 경찰조사, 성적인 메시지를 보낸 뒤 고소당했다면 확인해야 할 사항
+                </p>
+              </div>
+              <Note>키워드 조합 방식을 보여 주는 설계 예시이며, 실제 검색량을 조사한 결과가 아닙니다.</Note>
             </section>
 
             <section>
               <SectionTitle no="07">경쟁 법률사무소 3곳 비교</SectionTitle>
               <CompareTable head={compareHead} rows={competitorRows} />
-              <Note>A · B · C사무소와 표 안의 모든 내용은 가상 설정입니다.</Note>
+              <Note>가상 비교 분석 예시입니다. A · B · C사무소와 표 안의 모든 내용은 가상 설정입니다.</Note>
               <Callout title="분석 의견">
-                발행량은 경쟁 사무소보다 적지 않습니다. 차이는 글의 개수가 아니라, 세부 사건 글과 사건 대응 사례, 그리고
-                변호사가 사건을 보는 기준이 보이는지에 있습니다.
+                발행량은 경쟁 사무소보다 적지 않습니다. 차이는 글의 개수가 아니라 세부 사건, 수사 단계, 플랫폼별 사건을
+                다룬 글과 사건별로 맞춘 상담 안내에 있습니다.
               </Callout>
+              <p className="mt-4 text-[15px] leading-relaxed text-ink">
+                실제 리포트에서는 경쟁 사무소별로 어떤 키워드를 공략하고 있는지, 어떤 분야의 글이 부족한지까지
+                분석합니다. 경쟁 사무소가 잘하는 것을 따라가기보다,{' '}
+                <strong className="text-brand">경쟁 사무소가 아직 다루지 않은 사건 영역</strong>을 찾는 데 집중합니다.
+              </p>
             </section>
 
             <section>
@@ -356,8 +468,8 @@ export default function ProfessionalReportSamplePage() {
               <Label>지금 상태</Label>
               <Bullets
                 items={[
-                  '조문과 처벌 기준 설명은 정확하고 충분합니다.',
-                  '하지만 어느 사무소 블로그에서나 볼 수 있는 설명이라, 읽고 나서도 이 변호사를 기억할 이유가 남지 않습니다.',
+                  '법률 설명 중심의 콘텐츠가 충분히 쌓여 있습니다.',
+                  '다만 다른 사무소 블로그에서도 볼 수 있는 설명이 많아, 이 변호사만의 관점이 드러나기 어렵습니다.',
                 ]}
               />
               <Quotes title="의뢰인의 속마음" items={worries} />
@@ -455,11 +567,11 @@ export default function ProfessionalReportSamplePage() {
                 블로그 제목 개선 전후 비교
               </SectionTitle>
               <ul className="mt-6 space-y-3">
-                {titleFixes.map((t) => (
-                  <TitleFix key={t.before} {...t} />
+                {titleFixes.map((t, i) => (
+                  <TitleFix key={t.before} {...t} tag={i < 3 ? '무료 진단 포함' : '정밀 진단'} />
                 ))}
               </ul>
-              <Note>무료 사전 진단에서는 제목 개선 예시 3개를 드립니다.</Note>
+              <Note>무료 사전 진단에서는 제목 개선 예시 3개를 드리고, 나머지는 계약 후 정밀 진단에서 드립니다.</Note>
             </section>
 
             <section>
@@ -505,30 +617,57 @@ export default function ProfessionalReportSamplePage() {
                 ))}
               </ol>
               <Note>성과를 보장하는 일정이 아니라, 단계별 운영 목표와 방향입니다.</Note>
+
+              <Label brand>월별 성과 관리 지표</Label>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {[
+                  { title: '고다가 직접 분석하는 지표', rows: metricsGoda },
+                  { title: '변호사님과 함께 확인하는 지표', rows: metricsClient },
+                ].map((g) => (
+                  <div key={g.title} className="border border-border p-5">
+                    <p className="font-bold text-ink">{g.title}</p>
+                    <dl className="mt-3 divide-y divide-border text-[15px]">
+                      {g.rows.map(([k, v]) => (
+                        <div key={k} className="flex justify-between gap-3 py-2">
+                          <dt className="text-ink">{k}</dt>
+                          <dd className="text-right text-muted-foreground">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+              <Note>
+                성과를 보장하는 지표가 아니라, 운영 방향을 조정하기 위해 매달 확인하는 지표입니다. 상담 · 수임 통계는
+                개인정보를 제외한 집계 수치만 받습니다.
+              </Note>
             </section>
 
             <section>
               <SectionTitle no="16">대표 종합 의견</SectionTitle>
               <div className="mt-6 space-y-4 leading-relaxed text-ink">
-                <p className="text-lg font-bold">지금 블로그에 부족한 것은 법률 지식이 아닙니다.</p>
+                <p className="text-lg font-bold">지금 블로그에 부족한 것은 글의 개수가 아닙니다.</p>
                 <p>
-                  변호사님의 글은 정확합니다. 다만 그 정확함은 다른 사무소의 글에도 있습니다. 의뢰인이 마지막에 고르는
-                  기준은 &lsquo;누가 더 많이 아는가&rsquo;가 아니라 &lsquo;누가 내 사건을 이해하고 끝까지 함께해 줄
-                  것인가&rsquo;입니다.
+                  이미 320편의 콘텐츠가 쌓여 있습니다. 법률 정보를 전달하기 위한 노력도 충분히 이루어졌습니다. 다만
+                  의뢰인이 변호사님을 발견하고, 신뢰하고, 선택하는 과정은 아직 체계적으로 설계되어 있지 않습니다.
                 </p>
                 <p>
-                  형사 사건을 검색하는 사람은 지금 잠을 이루지 못하고 있을 가능성이 큽니다. 회사에 알려질까, 가족이 알게
-                  될까, 앞으로 어떻게 되는 걸까. 그 불안에 먼저 답하고, 비슷한 사건에서 변호사님이 무엇을 먼저 확인하는지
-                  보여 줄 때, 읽는 사람은 비로소 상담을 결심합니다.
+                  형사사건으로 변호사를 찾는 사람은 단순히 처벌 수위만 궁금한 것이 아닙니다. 회사에 알려지지는 않을지,
+                  경찰조사에서 무엇을 말해야 할지, 자신의 상황에서 어떤 대응이 가능한지 궁금해합니다. 그 질문에 변호사님의
+                  경험과 판단 기준으로 답하는 글이 필요합니다.
                 </p>
                 <p>
-                  그래서 다음 3개월은 글의 양을 늘리기보다 세부 사건별 구조를 다시 짜고, 변호사님의 판단 기준이 보이는
-                  글을 쌓는 데 집중하겠습니다.
+                  그래서 앞으로 3개월은 무작정 발행량을 늘리기보다 세부 사건별 키워드를 설계하고, 변호사님의 전문성과
+                  사건 대응 방식이 드러나는 콘텐츠를 쌓는 데 집중하겠습니다.
+                </p>
+                <p>
+                  발행 이후에는 어떤 키워드로 의뢰인이 유입되는지, 어떤 사건의 상담 문의가 발생하는지 확인하며 운영
+                  방향을 조정하겠습니다.
                 </p>
                 <p className="border-l-4 border-brand pl-4 font-bold">
-                  검색에서 발견되고, 글을 읽으며 신뢰가 쌓이고, 상담과 선임으로 이어지는 구조.
+                  검색에서 발견되고, 콘텐츠로 신뢰를 쌓고, 상담과 선임으로 이어질 수 있는 구조.
                   <br />
-                  고다 에이전시가 글을 쓰기 전에 먼저 설계하는 것입니다.
+                  고다 에이전시는 글을 쓰기 전에 이 구조부터 설계합니다.
                 </p>
                 <p className="pt-2 text-right text-sm text-muted-foreground">
                   고다 에이전시 대표 {siteConfig.company.representative}
