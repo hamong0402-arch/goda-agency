@@ -76,6 +76,7 @@ const products = [
     name: "블로그 · 플레이스 진단 리포트",
     price: "15만 원",
     forWhom: "무엇이 문제인지부터 알고 싶은 사장님",
+    sample: true,
     items: [
       "블로그와 네이버 플레이스 현재 상태 점검",
       "문제점과 개선 방향을 정리한 진단 리포트 제공",
@@ -246,6 +247,14 @@ export default function BusinessServicePage() {
                       </li>
                     ))}
                   </ul>
+                  {p.sample && (
+                    <a
+                      href="/services/business/report-sample"
+                      className="mt-6 inline-flex self-start text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-brand"
+                    >
+                      리포트 샘플 보기 →
+                    </a>
+                  )}
                 </article>
               ))}
             </div>
