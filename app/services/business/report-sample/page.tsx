@@ -387,7 +387,7 @@ export default function ReportSamplePage() {
               <CompareTable head={compareHead} rows={placeRows} />
               <Note>A · B · C업체와 표 안의 모든 수치는 가상 설정입니다.</Note>
               <div className="mt-5 bg-secondary px-5 py-4">
-                <p className="text-sm font-semibold text-muted-foreground">고다의 분석 의견</p>
+                <p className="text-sm font-semibold text-muted-foreground">분석 의견</p>
                 <p className="mt-2 leading-relaxed text-ink">
                   블로그 발행량은 경쟁 업체보다 크게 부족하지 않습니다. 차이는 글의 개수가 아니라, 블로그와 플레이스 모두에서
                   상담 절차 · 문의 방법 · A/S처럼 고객의 불안을 줄이는 정보가 비어 있다는 점입니다. 글을 무작정 늘리기보다

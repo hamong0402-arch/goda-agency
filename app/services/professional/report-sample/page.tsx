@@ -262,7 +262,7 @@ export default function ProfessionalReportSamplePage() {
                 <p className="text-xs font-semibold text-white/60">지금 운영 중심</p>
                 <p className="mt-1 text-lg font-bold">형사전문변호사</p>
               </div>
-              <p className="mt-3 text-center text-sm font-semibold text-brand">↓ 고다의 세부 사건별 키워드 확장 예시</p>
+              <p className="mt-3 text-center text-sm font-semibold text-brand">↓ 세부 사건별 키워드 확장 예시</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {keywordTree.map((k) => (
                   <div key={k.group} className="border border-border p-5">
@@ -286,7 +286,7 @@ export default function ProfessionalReportSamplePage() {
               <SectionTitle no="07">경쟁 법률사무소 3곳 비교</SectionTitle>
               <CompareTable head={compareHead} rows={competitorRows} />
               <Note>A · B · C사무소와 표 안의 모든 내용은 가상 설정입니다.</Note>
-              <Callout title="고다의 분석 의견">
+              <Callout title="분석 의견">
                 발행량은 경쟁 사무소보다 적지 않습니다. 차이는 글의 개수가 아니라, 세부 사건 글과 사건 대응 사례, 그리고
                 변호사가 사건을 보는 기준이 보이는지에 있습니다.
               </Callout>

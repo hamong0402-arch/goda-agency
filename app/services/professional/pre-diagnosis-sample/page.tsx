@@ -122,7 +122,7 @@ export default function PreDiagnosisSamplePage() {
             </section>
 
             <section>
-              <SectionTitle no="02">고다의 한 줄 진단</SectionTitle>
+              <SectionTitle no="02">한 줄 진단</SectionTitle>
               <p className="mt-5 text-lg font-bold leading-relaxed text-ink md:text-xl">
                 320편의 글이 쌓여 있지만,{' '}
                 <span className="text-brand">의뢰인이 변호사를 선택하는 과정은 설계되어 있지 않습니다.</span>
@@ -135,7 +135,7 @@ export default function PreDiagnosisSamplePage() {
             <section>
               <SectionTitle no="03">최근 발행 글 20편 분석</SectionTitle>
               <BarList items={recent20} pct />
-              <Callout title="고다의 분석 의견">
+              <Callout title="분석 의견">
                 전체 글의 80%가 대형 키워드와 일반적인 법률 정보에 집중되어 있습니다. 구체적인 사건으로 고민하는 의뢰인과
                 만날 수 있는 글이 부족합니다.
               </Callout>
@@ -182,7 +182,7 @@ export default function PreDiagnosisSamplePage() {
                 합니다. 지금 블로그에는 이러한 검색 의도를 반영한 글이 부족합니다.
               </p>
 
-              <Label brand>고다의 키워드 설계 방식</Label>
+              <Label brand>키워드 확장 방식</Label>
               <div className="mt-3 bg-ink px-5 py-4 text-white">
                 <p className="text-xs font-semibold text-white/60">대형 키워드</p>
                 <p className="mt-1 text-2xl font-extrabold">통매음</p>
@@ -233,7 +233,7 @@ export default function PreDiagnosisSamplePage() {
             </section>
 
             <section>
-              <SectionTitle no="07">고다의 운영 방식 적합성 진단</SectionTitle>
+              <SectionTitle no="07">운영 방식 적합성 진단</SectionTitle>
               <ul className="mt-6 divide-y divide-border border-y border-border">
                 {fit.map(([k, v]) => (
                   <li key={k} className="flex items-center justify-between gap-4 py-3 text-[15px]">
