@@ -521,7 +521,7 @@ export default function ReportSamplePage() {
 
             {/* 11 종합 의견 */}
             <section>
-              <SectionTitle no="11">고다 대표의 종합 진단 의견</SectionTitle>
+              <SectionTitle no="11">고다 에이전시 대표의 종합 진단 의견</SectionTitle>
               <div className="mt-6 space-y-4 leading-relaxed text-ink">
                 <p className="text-lg font-bold">지금 블로그의 가장 큰 문제는 글의 개수가 아닙니다.</p>
                 <p>

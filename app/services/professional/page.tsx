@@ -376,7 +376,7 @@ export default function ProfessionalServicePage() {
                 고다 에이전시는 계약을 제안하기 전에 현재 블로그의 문제점과 개선 방향을 먼저 살펴봅니다. 글을 얼마나 많이
                 쓸지보다, 어떤 고객을 만나기 위해 어떤 글을 써야 하는지부터 고민합니다.
               </p>
-              <p className="font-semibold text-ink">고다가 전문직 블로그를 어떻게 분석하고 설계하는지 확인해 보세요.</p>
+              <p className="font-semibold text-ink">고다 에이전시가 전문직 블로그를 어떻게 분석하고 설계하는지 확인해 보세요.</p>
             </div>
 
             <div className="mt-12 bg-secondary p-4 md:p-6">

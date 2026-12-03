@@ -226,7 +226,7 @@ export default function ProfessionalReportSamplePage() {
             </p>
             <p className="text-muted-foreground">
               <strong className="text-ink">&lsquo;무료 진단 포함&rsquo;</strong> 표시가 있는 항목은 진단을 신청하시면
-              계약 전에 무료로 드립니다(영업일 기준 7일 이내). 나머지 항목은 진단을 다시 하지 않고, 계약 후
+              계약 전에 무료로 드립니다(영업일 기준 7일 이내). 나머지 항목은 계약 후
               운영하면서 바로 진행합니다. 실제 리포트에는 검색 결과 화면, 블로그 제목 목록, 플레이스 화면 같은 분석 근거 자료가 함께
               들어갑니다.
             </p>
@@ -621,7 +621,7 @@ export default function ProfessionalReportSamplePage() {
               <Label brand>월별 성과 관리 지표</Label>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {[
-                  { title: '고다가 직접 분석하는 지표', rows: metricsGoda },
+                  { title: '고다 에이전시가 직접 분석하는 지표', rows: metricsGoda },
                   { title: '변호사님과 함께 확인하는 지표', rows: metricsClient },
                 ].map((g) => (
                   <div key={g.title} className="border border-border p-5">
