@@ -195,7 +195,7 @@ export function TitleFix({
   before: string
   after: string
   why?: string
-  /** 예: '무료 진단 포함', '정밀 진단' */
+  /** 예: '무료 진단 포함', '계약 후 운영' */
   tag?: string
 }) {
   return (

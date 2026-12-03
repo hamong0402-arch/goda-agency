@@ -1,4 +1,4 @@
-/** 전문직: 계약 전 무료 사전 진단 → 계약 후 정밀 진단 및 설계 → 운영 및 성과 분석 */
+/** 전문직: 계약 전 무료 진단 1회 → 계약 후 바로 수정 · 운영 (별도 정밀 진단 없음) */
 
 export const SAMPLE_HREF = '/services/professional/report-sample'
 
@@ -6,7 +6,7 @@ const tiers = [
   {
     key: 'pre',
     when: '계약 전 · 무료',
-    title: '사전 진단 리포트',
+    title: '블로그 진단 리포트',
     lead: '현재 블로그의 문제를 발견합니다.',
     items: [
       '최근 게시글 20편 분석',
@@ -19,37 +19,26 @@ const tiers = [
     foot: '영업일 기준 7일 이내 전달',
   },
   {
-    key: 'full',
-    when: '계약 후 · 1단계',
-    title: '정밀 진단 및 운영 설계',
-    lead: '앞으로 운영할 블로그의 방향을 설계합니다.',
-    items: [
-      '경쟁 전문가 상세 분석',
-      '업무 분야별 콘텐츠 분포 분석',
-      '세부 사건 및 상황별 키워드 발굴',
-      '검색량과 경쟁도 분석',
-      '전문 분야별 콘텐츠 전략',
-      '변호사 · 전문가의 차별화 요소 발굴',
-      '상담 전환 구조 설계',
-      '3개월 운영 로드맵',
-    ],
-    foot: '글을 쓰기 전에 가장 먼저 드리는 결과물',
-    strong: true,
-  },
-  {
     key: 'run',
-    when: '계약 후 · 2단계',
-    title: '콘텐츠 운영 및 성과 분석',
-    lead: '설계한 전략을 실행하고 지속적으로 개선합니다.',
-    items: ['월별 콘텐츠 기획 및 발행', '검색 유입 분석', '신규 키워드 발굴', '월간 운영 리포트', '콘텐츠 전략 재조정'],
+    when: '계약 후',
+    title: '바로 수정하고 운영합니다',
+    lead: '진단을 다시 하지 않고, 찾은 문제부터 바로 고칩니다.',
+    items: [
+      '블로그 구조 · 제목 · 상담 안내 수정',
+      '경쟁 사무소 · 세부 사건 키워드 분석',
+      '월별 콘텐츠 기획 및 발행',
+      '검색 유입 · 상담 문의 분석',
+      '월간 운영 리포트',
+    ],
     foot: '최소 3개월 운영',
+    strong: true,
   },
 ]
 
 export function ProDiagnosisTiers({ current }: { current?: boolean }) {
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {tiers.map((t) => (
           <article
             key={t.key}
