@@ -25,7 +25,17 @@ const profile = [
   ['최근 3개월 발행', '24편'],
   ['월평균 블로그 방문', '1,200회'],
   ['월평균 블로그 상담 문의', '2건'],
+  ['방문 대비 상담 문의 비율', '약 0.17%'],
 ]
+
+const contentMix = [
+  { type: '시공 완료 후기', count: 22 },
+  { type: '업체 및 서비스 소개', count: 1 },
+  { type: '상담 및 견적 안내', count: 1 },
+  { type: '고객 고민 해결형 콘텐츠', count: 0 },
+  { type: '비용 및 공사 과정 콘텐츠', count: 0 },
+]
+const contentTotal = contentMix.reduce((s, c) => s + c.count, 0)
 
 const summary: { area: string; level: Level; line: string }[] = [
   { area: '검색 노출', level: '보완', line: '업체 이름을 모르는 고객이 블로그를 만날 기회가 적습니다.' },
@@ -50,8 +60,23 @@ const stages = [
   { stage: '4단계 · 상담 및 계약', example: '수원 아파트 인테리어 견적', has: true },
 ]
 
+const compareHead = ['분석 항목', '진단 업체', 'A업체', 'B업체', 'C업체']
+
+const placeRows = [
+  ['방문자 리뷰', '38건', '210건', '95건', '340건'],
+  ['블로그 리뷰', '4건', '56건', '21건', '88건'],
+  ['시공 사례 사진', '부족', '충분', '보통', '충분'],
+  ['시공 가능 지역 안내', '없음', '있음', '있음', '있음'],
+  ['상담 절차', '없음', '있음', '일부', '있음'],
+  ['견적 문의 방법', '전화만', '다양', '전화만', '다양'],
+  ['A/S 안내', '없음', '있음', '없음', '있음'],
+  ['리뷰 답글 관리', '없음', '꾸준', '가끔', '꾸준'],
+]
+
+const weak = ['없음', '부족', '전화만']
+
 const competitors = {
-  head: ['분석 항목', '진단 업체', 'A업체', 'B업체', 'C업체'],
+  head: compareHead,
   rows: [
     ['월평균 발행량', '8편', '12편', '6편', '15편'],
     ['시공 사례', '충분', '충분', '충분', '충분'],
@@ -73,9 +98,24 @@ const worries = [
 ]
 
 const titleFixes = [
-  ['수원 32평 아파트 인테리어 후기', '수원 32평 아파트 인테리어, 예산을 줄여도 포기하지 말아야 할 3가지'],
-  ['구축 아파트 리모델링 사례', '구축 아파트 리모델링, 철거 후 추가 비용이 발생하는 이유'],
-  ['수원 인테리어 업체 소개', '수원 인테리어 업체 선택 전, 견적서에서 반드시 비교해야 할 항목'],
+  {
+    before: '수원 32평 아파트 인테리어 후기',
+    after: '수원 32평 아파트 인테리어, 예산을 줄여도 포기하지 말아야 할 3가지',
+    basis: "'지역 + 평형 + 인테리어' 조합. 평형까지 넣어 검색하는 고객은 공사를 이미 결정하고 업체를 고르는 단계입니다.",
+    intent: "예산이 걱정인 고객에게 '줄여도 되는 것과 줄이면 안 되는 것'의 기준을 먼저 보여 주어, 업체의 판단력을 드러냅니다.",
+  },
+  {
+    before: '구축 아파트 리모델링 사례',
+    after: '구축 아파트 리모델링, 철거 후 추가 비용이 발생하는 이유',
+    basis: "'구축 아파트 + 추가 비용' 조합. 견적을 받기 전 고객이 가장 불안해하는 지점을 그대로 담았습니다.",
+    intent: '추가 비용이 생기는 이유를 업체가 먼저 설명해 견적의 투명성을 보여 주고, 상담 전 불안을 줄입니다.',
+  },
+  {
+    before: '수원 인테리어 업체 소개',
+    after: '수원 인테리어 업체 선택 전, 견적서에서 반드시 비교해야 할 항목',
+    basis: "'지역 + 업체 선택 기준' 조합. 여러 업체의 견적을 놓고 비교하는 고객이 찾는 말입니다.",
+    intent: '비교 기준을 업체가 먼저 제시해, 비교하는 고객에게 신뢰를 주고 자연스럽게 견적 상담으로 연결합니다.',
+  },
 ]
 
 const plan = [
@@ -142,6 +182,44 @@ function Fixes({ items }: { items: string[] }) {
   )
 }
 
+function CompareTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <table className="mt-3 w-full table-fixed border-collapse text-[13px] sm:text-sm">
+      <colgroup>
+        <col className="w-[34%]" />
+      </colgroup>
+      <thead>
+        <tr className="border-b-2 border-ink">
+          {head.map((h, i) => (
+            <th
+              key={h}
+              className={`py-2 pr-1 align-bottom font-semibold leading-tight ${i === 0 ? 'text-left' : 'text-center'} ${i === 1 ? 'text-brand' : 'text-ink'}`}
+            >
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r[0]} className="border-b border-border">
+            {r.map((c, i) => (
+              <td
+                key={i}
+                className={`py-2 pr-1 leading-snug ${i === 0 ? 'text-muted-foreground' : 'text-center'} ${
+                  i === 1 ? `font-bold ${weak.includes(c) ? 'text-brand' : 'text-ink'}` : 'text-ink'
+                }`}
+              >
+                {c}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
 function Note({ children }: { children: React.ReactNode }) {
   return <p className="mt-4 text-sm leading-relaxed text-muted-foreground">※ {children}</p>
 }
@@ -152,10 +230,16 @@ export default function ReportSamplePage() {
       <SiteHeader />
       <main className="bg-secondary pt-16 md:pt-[4.5rem]">
         <div className="mx-auto max-w-3xl px-5 pb-24 pt-12 md:px-8 md:pt-20">
-          <p className="border-l-4 border-brand bg-white px-5 py-4 text-[15px] leading-relaxed text-ink">
-            <strong>예시 리포트입니다.</strong> 업체 정보, 통계, 경쟁 업체는 모두 이해를 돕기 위한 가상 설정이며 실제
-            고객사의 성과가 아닙니다. 실제 리포트는 대표님 업체의 블로그와 플레이스를 직접 살펴보고 작성합니다.
-          </p>
+          <div className="space-y-2 border-l-4 border-brand bg-white px-5 py-4 text-[15px] leading-relaxed text-ink">
+            <p>
+              <strong>예시 리포트입니다.</strong> 업체 정보, 모든 수치, 경쟁 업체는 이해를 돕기 위한 가상 설정입니다.
+              실제 검색량이나 검색 순위를 조사한 결과가 아니며, 실제 고객사의 성과도 아닙니다.
+            </p>
+            <p className="text-muted-foreground">
+              실제 리포트는 대표님 업체의 블로그와 플레이스를 직접 살펴보고 작성하며, 검색 결과 화면, 블로그 제목 목록,
+              플레이스 화면 같은 분석 근거 자료가 함께 들어갑니다.
+            </p>
+          </div>
 
           <article className="mt-6 space-y-14 bg-white px-6 py-10 md:px-12 md:py-14">
             <header>
@@ -183,7 +267,10 @@ export default function ReportSamplePage() {
                   비교해서 시공 실력이 부족하다고 생각하지는 않습니다.”
                 </p>
               </div>
-              <Note>업체 정보와 수치는 모두 가상 설정입니다.</Note>
+              <Note>
+                업체 정보와 수치는 모두 가상 설정입니다. 상담 문의 비율은 가상의 방문 1,200회와 문의 2건으로 계산한 값으로,
+                실제 업체의 전환율과는 다릅니다.
+              </Note>
             </section>
 
             {/* 02 종합 진단 */}
@@ -214,7 +301,7 @@ export default function ReportSamplePage() {
               <Label>지금 상태</Label>
               <Bullets
                 items={[
-                  '업체 이름으로 검색하면 블로그가 보이지만, 업체 이름 없이 검색하면 블로그 글을 만나기 어렵습니다.',
+                  '제목과 글이 업체 이름과 시공 후기 위주라, 업체 이름을 모르는 고객이 검색으로 만날 수 있는 글이 적습니다.',
                   '최근 3개월 글 24편 중 22편이 시공 완료 후기입니다. 같은 형식의 글이 반복되어 새로운 검색어와 만날 기회가 적습니다.',
                 ]}
               />
@@ -239,6 +326,34 @@ export default function ReportSamplePage() {
                 인테리어&rsquo;처럼 경쟁이 많은 대형 키워드에 몰려 있습니다.
               </p>
 
+              <Label>최근 3개월 발행 글 {contentTotal}편, 유형별 분포</Label>
+              <ul className="mt-3 space-y-3">
+                {contentMix.map((c) => {
+                  const pct = (c.count / contentTotal) * 100
+                  const top = c.count === Math.max(...contentMix.map((m) => m.count))
+                  return (
+                    <li key={c.type}>
+                      <div className="flex items-baseline justify-between gap-3 text-[15px]">
+                        <span className="text-ink">{c.type}</span>
+                        <span className={`shrink-0 font-bold ${c.count === 0 ? 'text-brand' : 'text-ink'}`}>
+                          {c.count}편
+                        </span>
+                      </div>
+                      <div className="mt-1 h-2.5 bg-secondary">
+                        <div
+                          className={`h-full ${top ? 'bg-brand' : 'bg-ink'}`}
+                          style={{ width: `${pct}%`, minWidth: c.count ? '4px' : 0 }}
+                        />
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+              <p className="mt-4 leading-relaxed text-ink">
+                시공 후기 비중이 <strong className="text-brand">91.7%</strong>입니다. 고객이 공사 전에 찾는 고민 해결형 글과
+                비용 · 공사 과정 글은 한 편도 없습니다.
+              </p>
+
               <Label brand>고객의 검색 단계로 본 빈자리</Label>
               <ol className="mt-3 grid gap-2 sm:grid-cols-2">
                 {stages.map((s) => (
@@ -260,55 +375,24 @@ export default function ReportSamplePage() {
                 못하고 있습니다.
               </p>
               <Note>
-                예시 키워드는 실제 검색량을 조사한 것이 아니라, 고객의 검색 의도를 설명하기 위한 것입니다. 업체별 맞춤
-                키워드 발굴과 검색량 · 경쟁도 분석은 50만 원 컨설팅에서 진행합니다.
+                예시 키워드는 실제 검색량이나 검색 순위를 조사한 것이 아니라, 고객의 검색 의도를 설명하기 위한 것입니다.
               </Note>
             </section>
 
             {/* 05 경쟁 업체 비교 */}
             <section>
               <SectionTitle no="05">경쟁 업체 3곳 비교</SectionTitle>
-              <div className="mt-6">
-                <table className="w-full table-fixed border-collapse text-[13px] sm:text-sm">
-                  <colgroup>
-                    <col className="w-[34%]" />
-                  </colgroup>
-                  <thead>
-                    <tr className="border-b-2 border-ink">
-                      {competitors.head.map((h, i) => (
-                        <th
-                          key={h}
-                          className={`py-2 pr-1 align-bottom font-semibold leading-tight ${i === 0 ? 'text-left' : 'text-center'} ${i === 1 ? 'text-brand' : 'text-ink'}`}
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {competitors.rows.map((r) => (
-                      <tr key={r[0]} className="border-b border-border">
-                        {r.map((c, i) => (
-                          <td
-                            key={i}
-                            className={`py-2 pr-1 leading-snug ${i === 0 ? 'text-muted-foreground' : 'text-center'} ${
-                              i === 1 ? `font-bold ${['없음', '부족'].includes(c) ? 'text-brand' : 'text-ink'}` : 'text-ink'
-                            }`}
-                          >
-                            {c}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <Note>A · B · C업체는 모두 가상의 경쟁 업체입니다.</Note>
+              <Label>블로그 비교</Label>
+              <CompareTable head={competitors.head} rows={competitors.rows} />
+              <Label>네이버 플레이스 비교</Label>
+              <CompareTable head={compareHead} rows={placeRows} />
+              <Note>A · B · C업체와 표 안의 모든 수치는 가상 설정입니다.</Note>
               <div className="mt-5 bg-secondary px-5 py-4">
                 <p className="text-sm font-semibold text-muted-foreground">고다의 분석 의견</p>
                 <p className="mt-2 leading-relaxed text-ink">
-                  발행량은 경쟁 업체보다 크게 부족하지 않습니다. 글을 무작정 늘리기보다, 고객의 선택에 영향을 주는 글을
-                  먼저 채우는 것이 우선입니다.
+                  블로그 발행량은 경쟁 업체보다 크게 부족하지 않습니다. 차이는 글의 개수가 아니라, 블로그와 플레이스 모두에서
+                  상담 절차 · 문의 방법 · A/S처럼 고객의 불안을 줄이는 정보가 비어 있다는 점입니다. 글을 무작정 늘리기보다
+                  이 빈자리를 먼저 채우는 것이 우선입니다.
                 </p>
               </div>
             </section>
@@ -394,21 +478,29 @@ export default function ReportSamplePage() {
             <section>
               <SectionTitle no="09">블로그 제목 수정 전후 비교</SectionTitle>
               <ul className="mt-6 space-y-3">
-                {titleFixes.map(([before, after]) => (
-                  <li key={before} className="border border-border p-4">
-                    <p className="text-sm text-muted-foreground line-through decoration-muted-foreground/50">{before}</p>
+                {titleFixes.map((t) => (
+                  <li key={t.before} className="border border-border p-4">
+                    <p className="text-sm text-muted-foreground line-through decoration-muted-foreground/50">{t.before}</p>
                     <p className="mt-1.5 flex gap-2 font-semibold leading-snug text-ink">
                       <span className="text-brand">→</span>
-                      <span>{after}</span>
+                      <span>{t.after}</span>
                     </p>
+                    <dl className="mt-4 space-y-2 border-t border-border pt-3 text-sm leading-relaxed">
+                      <div>
+                        <dt className="font-semibold text-muted-foreground">키워드 선정 기준</dt>
+                        <dd className="mt-0.5 text-ink">{t.basis}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-brand">수정 의도</dt>
+                        <dd className="mt-0.5 text-ink">{t.intent}</dd>
+                      </div>
+                    </dl>
                   </li>
                 ))}
               </ul>
               <p className="mt-4 leading-relaxed text-ink">
                 키워드를 넣는 데서 끝나지 않고, <strong>고객이 이 글을 읽을 이유</strong>를 제목에서 만들어 줍니다.
-              </p>
-              <Note>진단 리포트에는 제목 개선 예시 3개가 들어갑니다. 맞춤 블로그 제목 20개는 50만 원 컨설팅에서 제공합니다.</Note>
-            </section>
+              </p>            </section>
 
             {/* 10 30일 개선 계획 */}
             <section>
@@ -460,12 +552,19 @@ export default function ReportSamplePage() {
 
           <div className="mt-6 space-y-5 bg-white px-6 py-6 md:px-12">
             <div>
+              <p className="text-lg font-bold text-ink">진단 다음에는, 설계와 실행이 있습니다</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                진단 리포트는 문제를 찾는 단계입니다. 리포트만으로도 30일 동안 직접 실천할 수 있도록 구성했고, 찾은 문제를
+                구체적인 키워드 전략과 발행 계획으로 바꾸고 싶으시다면 다음 단계를 선택하시면 됩니다.
+              </p>
+            </div>
+            <div>
               <p className="font-semibold text-ink">
                 <span className="text-brand">진단</span> · 15만 원 — 이 리포트를 받습니다
               </p>
               <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
-                블로그 · 플레이스 진단, 경쟁 업체 3곳 비교, 기존 키워드 분석, 제목 개선 예시 3개, 30일 기본 실천 계획,
-                대표 종합 의견
+                블로그 · 플레이스 진단, 경쟁 업체 3곳 비교, 기존 키워드 및 콘텐츠 분석, 고객 선택 및 상담 전환 구조 진단,
+                제목 개선 예시 3개, 개선 우선순위 및 30일 기본 실천 계획, 대표 종합 의견, 분석 근거 자료
               </p>
             </div>
             <div>
