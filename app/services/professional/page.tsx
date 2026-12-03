@@ -5,8 +5,13 @@ import { SiteFooter } from "@/components/site-footer"
 import { siteConfig } from "@/lib/site-config"
 import { Process } from "@/components/sections/process"
 import { Faq } from "@/components/faq"
+import { ProDiagnosisTiers } from "@/components/pro-diagnosis-tiers"
 
 const faq = [
+  {
+    q: "무료 진단에서는 무엇을 받나요?",
+    a: "현재 블로그 운영 현황, 핵심 문제점 3가지, 키워드 활용 문제점, 개선 방향, 그리고 고다의 대행이 맞는지에 대한 판단을 드립니다. 경쟁 분석과 세부 키워드 설계까지 담은 정밀 진단 리포트는 계약 후 운영을 시작하기 전에 드립니다.",
+  },
   {
     q: "비용은 얼마인가요?",
     a: "분야와 지역, 함께 운영할 채널에 따라 달라져 상담 때 안내해 드립니다. 최초 블로그 진단은 무료입니다.",
@@ -352,6 +357,40 @@ export default function ProfessionalServicePage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <h2 className="text-3xl font-bold leading-tight text-ink md:text-5xl">
+              계약을 권하기 전에,
+              <br />
+              <span className="text-brand">블로그부터 살펴봅니다.</span>
+            </h2>
+            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                모든 전문직에게 블로그 대행이 필요한 것은 아닙니다. 이미 좋은 글이 쌓여 있지만 키워드 방향이 잘못된 경우도
+                있고, 검색에는 보이지만 상담으로 이어지는 구조가 부족한 경우도 있습니다.
+              </p>
+              <p>
+                고다 에이전시는 계약을 제안하기 전에 현재 블로그의 문제점과 개선 방향을 먼저 살펴봅니다. 글을 얼마나 많이
+                쓸지보다, 어떤 고객을 만나기 위해 어떤 글을 써야 하는지부터 고민합니다.
+              </p>
+              <p className="font-semibold text-ink">고다가 전문직 블로그를 어떻게 분석하고 설계하는지 확인해 보세요.</p>
+            </div>
+
+            <div className="mt-12 bg-secondary p-4 md:p-6">
+              <ProDiagnosisTiers />
+            </div>
+
+            <a
+              href={siteConfig.contactUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
+            >
+              전문직 블로그 사전 진단 신청 →
+            </a>
           </div>
         </section>
 

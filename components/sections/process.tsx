@@ -7,7 +7,7 @@ const highlights = [
   { value: '카카오톡', label: '소통 채널' },
 ]
 
-const includes = ['최초 네이버 플레이스 점검', '월간 운영 리포트', '첫 초안 수정 3회']
+const includes = ['계약 후 정밀 진단 리포트', '최초 네이버 플레이스 점검', '월간 운영 리포트', '첫 초안 수정 3회']
 
 const steps = [
   {
@@ -19,7 +19,7 @@ const steps = [
   {
     when: '계약 후',
     title: '자료 요청서 전달',
-    goda: '업무 분야와 강점, 주요 고객층을 정리할 수 있는 자료 요청서를 보내 드립니다. 별도 인터뷰는 없습니다.',
+    goda: '글을 쓰기 전에 정밀 진단 및 운영 설계 리포트를 먼저 드리고, 업무 분야와 강점을 정리할 자료 요청서를 보내 드립니다. 별도 인터뷰는 없습니다.',
     client: '요청서를 채워서 보내 주세요.',
   },
   {
@@ -77,7 +77,7 @@ export function Process() {
 
         <div className="mt-8 bg-secondary px-6 py-5">
           <p className="text-sm font-semibold text-muted-foreground">기본으로 포함됩니다</p>
-          <ul className="mt-3 grid gap-2 text-[15px] font-medium text-ink sm:grid-cols-3">
+          <ul className="mt-3 grid gap-2 text-[15px] font-medium text-ink sm:grid-cols-2 lg:grid-cols-4">
             {includes.map((item) => (
               <li key={item} className="flex gap-2">
                 <span className="text-brand">✓</span>
