@@ -34,8 +34,8 @@ const profile = [
   ['누적 게시글', '320편'],
   ['월평균 발행', '20편'],
   ['월평균 방문', '3,200회'],
-  ['월평균 상담 문의', '3건'],
-  ['방문 대비 상담 문의 비율', '약 0.09%'],
+  ['월평균 상담 문의', '1건'],
+  ['방문 대비 상담 문의 비율', '약 0.03%'],
 ]
 
 const summary: { area: string; level: Level; line: string }[] = [
@@ -175,10 +175,7 @@ export default function ProfessionalReportSamplePage() {
 
           <article className="mt-6 space-y-14 bg-white px-6 py-10 md:px-12 md:py-14">
             <header>
-              <p className="text-xs font-bold tracking-widest text-muted-foreground">
-                GODA AGENCY · PROFESSIONAL SAMPLE REPORT
-              </p>
-              <p className="mt-6 text-sm font-semibold text-brand">전문직 블로그 정밀 진단 및 운영 설계 리포트</p>
+              <p className="text-sm font-semibold text-brand">전문직 블로그 정밀 진단 및 운영 설계 리포트</p>
               <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">법률사무소 ○○</h1>
               <p className="mt-2 text-sm text-muted-foreground">가상 법률사무소 · 형사 · 이혼 사건 중심</p>
             </header>
@@ -191,7 +188,7 @@ export default function ProfessionalReportSamplePage() {
                 사건 수임으로 이어지지 않습니다.”
               </Callout>
               <Note>
-                모든 정보와 수치는 가상 설정입니다. 상담 문의 비율은 가상의 방문 3,200회와 문의 3건으로 계산한 값으로,
+                모든 정보와 수치는 가상 설정입니다. 상담 문의 비율은 가상의 방문 3,200회와 문의 1건으로 계산한 값으로,
                 실제 사무소의 전환율과는 다릅니다.
               </Note>
             </section>

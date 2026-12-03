@@ -243,8 +243,7 @@ export default function ReportSamplePage() {
 
           <article className="mt-6 space-y-14 bg-white px-6 py-10 md:px-12 md:py-14">
             <header>
-              <p className="text-xs font-bold tracking-widest text-muted-foreground">GODA AGENCY · SAMPLE REPORT</p>
-              <p className="mt-6 text-sm font-semibold text-brand">블로그 · 플레이스 진단 리포트</p>
+              <p className="text-sm font-semibold text-brand">블로그 · 플레이스 진단 리포트</p>
               <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">수원 ○○인테리어</h1>
               <p className="mt-2 text-sm text-muted-foreground">가상 업체 · 주거공간 인테리어 전문</p>
             </header>

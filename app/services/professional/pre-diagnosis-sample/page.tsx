@@ -26,7 +26,7 @@ const profile = [
   ['블로그 운영 기간', '1년 6개월'],
   ['누적 게시글', '320편'],
   ['월평균 발행', '20편'],
-  ['월평균 상담 문의', '3건 (대표 변호사 답변 기준)'],
+  ['월평균 상담 문의', '1건 (대표 변호사 답변 기준)'],
 ]
 
 const recent20 = [
@@ -110,8 +110,7 @@ export default function PreDiagnosisSamplePage() {
 
           <article className="mt-6 space-y-14 bg-white px-6 py-10 md:px-12 md:py-14">
             <header>
-              <p className="text-xs font-bold tracking-widest text-muted-foreground">GODA AGENCY · PRE-DIAGNOSIS SAMPLE</p>
-              <p className="mt-6 text-sm font-semibold text-brand">전문직 블로그 사전 진단 · 무료</p>
+              <p className="text-sm font-semibold text-brand">전문직 블로그 사전 진단 · 무료</p>
               <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">법률사무소 ○○</h1>
               <p className="mt-2 text-sm text-muted-foreground">가상 법률사무소 · 형사 · 이혼 사건 중심</p>
             </header>
