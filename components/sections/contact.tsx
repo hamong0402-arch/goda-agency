@@ -11,9 +11,9 @@ const paths = [
     href: siteConfig.contactUrl,
   },
   {
-    who: '가게 · 매장 사장님',
+    who: '인테리어 · 학원 · 필라테스 등 사업자',
     title: '사업자 블로그 컨설팅',
-    desc: '사장님이 직접 운영할 수 있도록 블로그와 플레이스의 방향을 잡아 드립니다.',
+    desc: '대표님이 직접 운영할 수 있도록 블로그와 플레이스를 진단하고 방향을 잡아 드립니다.',
     note: '신청서 검토 무료 · 영업일 7일 이내 회신',
     label: '사업자 블로그 컨설팅 신청 →',
     href: siteConfig.businessContactUrl,
