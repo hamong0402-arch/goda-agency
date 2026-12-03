@@ -21,9 +21,9 @@ import {
 import { ProDiagnosisTiers } from '@/components/pro-diagnosis-tiers'
 
 export const metadata: Metadata = {
-  title: '전문직 정밀 진단 리포트 샘플',
+  title: '전문직 블로그 진단 리포트 샘플',
   description:
-    '고다 에이전시가 전문직 블로그 대행 계약 후 가장 먼저 드리는 정밀 진단 및 운영 설계 리포트를, 가상의 법률사무소로 만든 예시입니다.',
+    '고다 에이전시의 전문직 블로그 진단 리포트를 가상의 법률사무소로 만든 예시입니다. 무료 사전 진단에서 드리는 항목과 계약 후 정밀 진단에서 드리는 항목을 함께 보여 드립니다.',
 }
 
 const profile = [
@@ -48,13 +48,35 @@ const summary: { area: string; level: Level; line: string }[] = [
   { area: '광고 표현', level: '점검', line: '성과 보장으로 오인될 수 있는 문구와 사례 표현을 점검해야 합니다.' },
 ]
 
-const contentTypes = [
-  { label: '법률 정보 · 조문 설명', count: 41 },
-  { label: '판례 · 법률 상식', count: 9 },
-  { label: '사무소 소개 · 공지', count: 4 },
-  { label: '사건 대응 사례', count: 3 },
-  { label: '의뢰인 상황형 글', count: 3 },
-  { label: '상담 절차 · 비용 안내', count: 0 },
+const recent20 = [
+  { label: '대형 키워드 중심 콘텐츠', count: 9 },
+  { label: '법률 개념 및 처벌 기준', count: 7 },
+  { label: '구체적인 사건 · 상황별 콘텐츠', count: 2 },
+  { label: '업무 사례 콘텐츠', count: 2 },
+  { label: '변호사의 판단 기준 · 철학', count: 0 },
+]
+
+const criteria = [
+  ['대형 키워드 중심', "'형사전문변호사', '○○죄'처럼 범위가 넓은 말이 제목의 중심인 글"],
+  ['법률 개념 · 처벌 기준', '조문, 성립요건, 형량을 설명하는 글'],
+  ['사건 · 상황별', '장소, 플랫폼, 관계 등 구체적인 상황이 제목에 드러난 글'],
+  ['업무 사례', '사무소가 맡았던 사건의 대응 과정을 다룬 글'],
+  ['판단 기준 · 철학', '변호사가 사건을 보는 기준과 원칙을 밝힌 글'],
+]
+
+type Fit = '양호' | '개선 필요' | '추가 확인 필요'
+const fitStyle: Record<Fit, string> = {
+  양호: 'bg-secondary text-muted-foreground',
+  '개선 필요': 'bg-brand text-white',
+  '추가 확인 필요': 'border border-ink text-ink',
+}
+const fit: [string, Fit][] = [
+  ['기존 콘텐츠 축적', '양호'],
+  ['콘텐츠 발행 지속성', '양호'],
+  ['키워드 설계', '개선 필요'],
+  ['콘텐츠 차별화', '개선 필요'],
+  ['상담 전환 구조', '개선 필요'],
+  ['자체 운영 가능 여부', '추가 확인 필요'],
 ]
 
 const fieldMix = [
@@ -118,12 +140,12 @@ const titleFixes = [
   },
   {
     before: '명예훼손죄란 무엇인가',
-    after: '카톡 뒷담화 명예훼손, 이름을 쓰지 않았는데도 처벌받을 수 있을까?',
+    after: '카톡 뒷담화 명예훼손, 실명을 쓰지 않았는데도 고소당할 수 있을까?',
     why: '의뢰인이 실제로 품는 의문을 제목에 그대로 담아, 끝까지 읽을 이유를 만듭니다.',
   },
   {
-    before: '형사사건 경찰조사 대응',
-    after: '경찰서 핸드폰 포렌식 요구, 피의자라면 조사 전 확인해야 할 사항',
+    before: '형사전문변호사 선임해야 하는 이유',
+    after: '경찰조사 출석 요구를 받았다면, 첫 진술 전 확인해야 할 사항',
     why: '조사를 앞둔 불안한 시점에 필요한 정보를 먼저 주고, 상담으로 이어지게 합니다.',
   },
   {
@@ -168,20 +190,24 @@ export default function ProfessionalReportSamplePage() {
               가상 설정입니다. 실제 검색량이나 검색 순위를 조사한 결과가 아니며, 실제 고객사의 성과도 아닙니다.
             </p>
             <p className="text-muted-foreground">
-              이 리포트는 <strong className="text-ink">계약 후 가장 먼저 드리는 정밀 진단 리포트</strong>의 예시입니다.
-              실제 리포트에는 검색 결과 화면, 블로그 제목 목록, 플레이스 화면 같은 분석 근거 자료가 함께 들어갑니다.
+              <strong className="text-ink">&lsquo;무료 진단 포함&rsquo;</strong> 표시가 있는 항목은 진단을 신청하시면
+              계약 전에 무료로 드립니다(영업일 기준 7일 이내). 나머지 항목은 계약 후 글을 쓰기 전에 드리는 정밀 진단에
+              들어갑니다. 실제 리포트에는 검색 결과 화면, 블로그 제목 목록, 플레이스 화면 같은 분석 근거 자료가 함께
+              들어갑니다.
             </p>
           </ReportDisclaimer>
 
           <article className="mt-6 space-y-14 bg-white px-6 py-10 md:px-12 md:py-14">
             <header>
-              <p className="text-sm font-semibold text-brand">전문직 블로그 정밀 진단 및 운영 설계 리포트</p>
+              <p className="text-sm font-semibold text-brand">전문직 블로그 진단 리포트</p>
               <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">법률사무소 ○○</h1>
               <p className="mt-2 text-sm text-muted-foreground">가상 법률사무소 · 형사 · 이혼 사건 중심</p>
             </header>
 
             <section>
-              <SectionTitle no="01">법률사무소 기본 현황</SectionTitle>
+              <SectionTitle no="01" free>
+                법률사무소 기본 현황
+              </SectionTitle>
               <Profile rows={profile} />
               <Callout title="대표 변호사의 고민">
                 “1년 넘게 블로그 대행을 맡기고 있습니다. 글은 꾸준히 올라오고 검색에도 보이는 것 같은데, 실제 상담이나
@@ -194,10 +220,15 @@ export default function ProfessionalReportSamplePage() {
             </section>
 
             <section>
-              <SectionTitle no="02">종합 진단 및 핵심 문제점</SectionTitle>
+              <SectionTitle no="02" free>
+                한 줄 진단 및 핵심 문제점
+              </SectionTitle>
               <p className="mt-5 text-lg font-bold leading-relaxed text-ink md:text-xl">
-                법률 지식은 전달하고 있지만,{' '}
-                <span className="text-brand">의뢰인이 이 변호사에게 사건을 맡겨야 할 이유는 전달하지 못하고 있습니다.</span>
+                320편의 글이 쌓여 있지만,{' '}
+                <span className="text-brand">의뢰인이 변호사를 선택하는 과정은 설계되어 있지 않습니다.</span>
+              </p>
+              <p className="mt-3 leading-relaxed text-ink">
+                지금 필요한 것은 발행량을 늘리는 것이 아니라, 키워드와 콘텐츠 방향을 다시 설계하는 것입니다.
               </p>
               <ul className="mt-6 divide-y divide-border border-y border-border">
                 {summary.map((s) => (
@@ -213,17 +244,33 @@ export default function ProfessionalReportSamplePage() {
             </section>
 
             <section>
-              <SectionTitle no="03">최근 3개월 블로그 콘텐츠 분석</SectionTitle>
-              <Label>최근 3개월 발행 글 60편, 유형별 분포</Label>
-              <BarList items={contentTypes} />
-              <p className="mt-4 leading-relaxed text-ink">
-                법률 정보 · 상식 글이 <strong className="text-brand">83.3%</strong>입니다. 의뢰인이 &lsquo;이 변호사에게
-                맡겨도 되겠다&rsquo;고 판단할 사건 대응 사례와 상황형 글은 6편, 상담 절차 · 비용 안내는 한 편도 없습니다.
-              </p>
+              <SectionTitle no="03" free>
+                최근 발행 글 20편 분석
+              </SectionTitle>
+              <BarList items={recent20} pct />
+              <Callout title="분석 의견">
+                전체 글의 80%가 대형 키워드와 일반적인 법률 정보에 집중되어 있습니다. 구체적인 사건으로 고민하는 의뢰인과
+                만날 수 있는 글이 부족합니다.
+              </Callout>
+              <details className="mt-4 text-sm">
+                <summary className="cursor-pointer font-semibold text-muted-foreground">분류 기준 보기</summary>
+                <dl className="mt-3 space-y-2 border-l-2 border-border pl-4 leading-relaxed">
+                  {criteria.map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="font-semibold text-ink">{k}</dt>
+                      <dd className="text-muted-foreground">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+              <Note>
+                최근 게시글 20편을 대상으로 한 가상의 분석 예시입니다. 실제 진단에서는 게시글의 제목과 본문을 기준으로
+                분류합니다.
+              </Note>
             </section>
 
             <section>
-              <SectionTitle no="04" level="보완">
+              <SectionTitle no="04" level="보완" free>
                 검색 노출 및 키워드 활용 현황
               </SectionTitle>
               <Label>지금 블로그 제목</Label>
@@ -231,6 +278,10 @@ export default function ProfessionalReportSamplePage() {
               <p className="mt-4 leading-relaxed text-ink">
                 &lsquo;형사전문변호사&rsquo;, &lsquo;이혼전문변호사&rsquo;처럼 수많은 사무소가 함께 쓰는 대형 키워드와
                 조문 이름에 몰려 있습니다. 같은 말로 경쟁하는 글이 많아, 이 사무소만의 글로 읽히기 어렵습니다.
+              </p>
+              <p className="mt-3 leading-relaxed text-ink">
+                의뢰인은 범죄명뿐 아니라 사건이 일어난 장소, 이용한 플랫폼, 당시의 구체적인 상황을 조합해 검색하기도
+                합니다. 지금 블로그에는 이러한 검색 의도를 반영한 글이 부족합니다.
               </p>
               <Note>실제 검색량이나 검색 순위를 조사한 결과가 아닌, 제목 구성으로 본 진단입니다.</Note>
             </section>
@@ -274,6 +325,12 @@ export default function ProfessionalReportSamplePage() {
                     </ul>
                   </div>
                 ))}
+              </div>
+              <p className="mt-3 text-center text-sm font-semibold text-brand">↓ 의뢰인의 상황을 반영한 제목</p>
+              <div className="mt-3 border-2 border-brand px-5 py-4">
+                <p className="font-bold leading-snug text-ink">
+                  소개팅 어플 통매음, 만남을 제안하며 보낸 성적인 메시지가 문제가 됐다면
+                </p>
               </div>
               <p className="mt-5 leading-relaxed text-ink">
                 대형 키워드 하나를 반복하는 대신, 그 아래에 있는 수많은 사건과 의뢰인의 구체적인 상황을 찾아냅니다.
@@ -394,16 +451,46 @@ export default function ProfessionalReportSamplePage() {
             </section>
 
             <section>
-              <SectionTitle no="13">블로그 제목 개선 전후 비교</SectionTitle>
+              <SectionTitle no="13" free>
+                블로그 제목 개선 전후 비교
+              </SectionTitle>
               <ul className="mt-6 space-y-3">
                 {titleFixes.map((t) => (
                   <TitleFix key={t.before} {...t} />
                 ))}
               </ul>
+              <Note>무료 사전 진단에서는 제목 개선 예시 3개를 드립니다.</Note>
             </section>
 
             <section>
-              <SectionTitle no="14">향후 3개월 운영 방향</SectionTitle>
+              <SectionTitle no="14" free>
+                운영 방식 적합성 진단
+              </SectionTitle>
+              <ul className="mt-6 divide-y divide-border border-y border-border">
+                {fit.map(([k, v]) => (
+                  <li key={k} className="flex items-center justify-between gap-4 py-3 text-[15px]">
+                    <span className="text-ink">{k}</span>
+                    <span className={`shrink-0 px-2 py-0.5 text-xs font-bold ${fitStyle[v]}`}>{v}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 border-2 border-ink p-5">
+                <p className="text-sm font-semibold text-muted-foreground">종합 판단</p>
+                <p className="mt-1 text-xl font-bold text-ink">
+                  키워드 및 콘텐츠 <span className="text-brand">재설계 우선</span>
+                </p>
+                <div className="mt-3 space-y-2 text-[15px] leading-relaxed text-ink">
+                  <p>자체적으로 전략을 수정하고 글을 운영할 인력과 시간이 있다면, 대행 없이도 개선할 수 있습니다.</p>
+                  <p>
+                    직접 운영하기 어려운 상황이라면, 키워드 설계부터 콘텐츠 운영까지 함께 진행하는 대행 방식이 적합할 수
+                    있습니다.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <SectionTitle no="15">향후 3개월 운영 방향</SectionTitle>
               <ol className="mt-6 grid gap-3 sm:grid-cols-3">
                 {roadmap.map((r) => (
                   <li key={r.when} className="border border-border p-5">
@@ -421,7 +508,7 @@ export default function ProfessionalReportSamplePage() {
             </section>
 
             <section>
-              <SectionTitle no="15">고다 대표의 종합 진단 의견</SectionTitle>
+              <SectionTitle no="16">대표 종합 의견</SectionTitle>
               <div className="mt-6 space-y-4 leading-relaxed text-ink">
                 <p className="text-lg font-bold">지금 블로그에 부족한 것은 법률 지식이 아닙니다.</p>
                 <p>
@@ -451,13 +538,13 @@ export default function ProfessionalReportSamplePage() {
           </article>
 
           <section className="mt-10">
-            <h2 className="text-xl font-bold text-ink md:text-2xl">무료 사전 진단과 정밀 진단은 다릅니다</h2>
+            <h2 className="text-xl font-bold text-ink md:text-2xl">진단은 이렇게 진행됩니다</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-              상담을 신청하시면 먼저 무료 사전 진단을 드립니다. 이 샘플과 같은 정밀 진단 리포트는 계약 후 운영을 시작하기
-              전에 드리는 첫 결과물입니다.
+              진단을 신청하시면 &lsquo;무료 진단 포함&rsquo; 항목을 먼저 드립니다. 나머지 항목은 계약 후 운영을 시작하기
+              전에 정밀 진단으로 드립니다.
             </p>
             <div className="mt-6">
-              <ProDiagnosisTiers current="full" />
+              <ProDiagnosisTiers current />
             </div>
           </section>
 

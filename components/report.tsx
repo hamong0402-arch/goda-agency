@@ -12,12 +12,30 @@ export function Badge({ level }: { level: Level }) {
   return <span className={`shrink-0 px-2 py-0.5 text-xs font-bold ${levelStyle[level]}`}>{level}</span>
 }
 
-export function SectionTitle({ no, level, children }: { no: string; level?: Level; children: React.ReactNode }) {
+export function SectionTitle({
+  no,
+  level,
+  free,
+  children,
+}: {
+  no: string
+  level?: Level
+  /** 계약 전 무료 사전 진단에도 들어가는 항목 */
+  free?: boolean
+  children: React.ReactNode
+}) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t-2 border-ink pt-8">
-      <span className="text-sm font-bold text-brand">{no}</span>
-      <h2 className="text-xl font-bold text-ink md:text-2xl">{children}</h2>
-      {level && <Badge level={level} />}
+    <div className="border-t-2 border-ink pt-8">
+      {free && (
+        <p className="mb-2 inline-block bg-secondary px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+          무료 진단 포함
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="text-sm font-bold text-brand">{no}</span>
+        <h2 className="text-xl font-bold text-ink md:text-2xl">{children}</h2>
+        {level && <Badge level={level} />}
+      </div>
     </div>
   )
 }

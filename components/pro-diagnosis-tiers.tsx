@@ -1,7 +1,6 @@
 /** 전문직: 계약 전 무료 사전 진단 → 계약 후 정밀 진단 및 설계 → 운영 및 성과 분석 */
 
-export const PRE_SAMPLE_HREF = '/services/professional/pre-diagnosis-sample'
-export const FULL_SAMPLE_HREF = '/services/professional/report-sample'
+export const SAMPLE_HREF = '/services/professional/report-sample'
 
 const tiers = [
   {
@@ -18,8 +17,6 @@ const tiers = [
       '적합한 운영 방식 안내',
     ],
     foot: '영업일 기준 7일 이내 전달',
-    href: PRE_SAMPLE_HREF,
-    link: '무료 사전 진단 샘플 보기 →',
   },
   {
     key: 'full',
@@ -37,8 +34,6 @@ const tiers = [
       '3개월 운영 로드맵',
     ],
     foot: '글을 쓰기 전에 가장 먼저 드리는 결과물',
-    href: FULL_SAMPLE_HREF,
-    link: '정밀 진단 리포트 샘플 보기 →',
     strong: true,
   },
   {
@@ -51,41 +46,38 @@ const tiers = [
   },
 ]
 
-export function ProDiagnosisTiers({ current }: { current?: 'pre' | 'full' }) {
+export function ProDiagnosisTiers({ current }: { current?: boolean }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
-      {tiers.map((t) => (
-        <article
-          key={t.key}
-          className={`flex flex-col bg-white p-6 md:p-7 ${t.strong ? 'border-2 border-ink' : 'border border-border'}`}
-        >
-          <p className="text-sm font-bold text-brand">{t.when}</p>
-          <h3 className="mt-2 text-xl font-bold leading-snug text-ink">{t.title}</h3>
-          <p className="mt-2 text-[15px] font-semibold leading-relaxed text-ink">{t.lead}</p>
-          <ul className="mt-5 space-y-1.5 border-t border-border pt-5 text-[15px] leading-relaxed text-ink">
-            {t.items.map((i) => (
-              <li key={i} className="flex gap-2">
-                <span className="text-brand">✓</span>
-                <span>{i}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto pt-6">
-            <p className="text-sm text-muted-foreground">{t.foot}</p>
-            {t.href &&
-              (current === t.key ? (
-                <p className="mt-3 text-[15px] font-semibold text-muted-foreground">지금 보고 계신 샘플입니다</p>
-              ) : (
-                <a
-                  href={t.href}
-                  className="mt-3 inline-flex text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-brand"
-                >
-                  {t.link}
-                </a>
+    <div>
+      <div className="grid gap-4 lg:grid-cols-3">
+        {tiers.map((t) => (
+          <article
+            key={t.key}
+            className={`flex flex-col bg-white p-6 md:p-7 ${t.strong ? "border-2 border-ink" : "border border-border"}`}
+          >
+            <p className="text-sm font-bold text-brand">{t.when}</p>
+            <h3 className="mt-2 text-xl font-bold leading-snug text-ink">{t.title}</h3>
+            <p className="mt-2 text-[15px] font-semibold leading-relaxed text-ink">{t.lead}</p>
+            <ul className="mt-5 space-y-1.5 border-t border-border pt-5 text-[15px] leading-relaxed text-ink">
+              {t.items.map((i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="text-brand">✓</span>
+                  <span>{i}</span>
+                </li>
               ))}
-          </div>
-        </article>
-      ))}
+            </ul>
+            <p className="mt-auto pt-6 text-sm text-muted-foreground">{t.foot}</p>
+          </article>
+        ))}
+      </div>
+      {!current && (
+        <a
+          href={SAMPLE_HREF}
+          className="mt-6 inline-flex text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-brand"
+        >
+          진단 리포트 샘플 보기 →
+        </a>
+      )}
     </div>
   )
 }
