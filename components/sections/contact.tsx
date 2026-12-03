@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/site-config'
 const paths = [
   {
     who: '변호사 · 병원 · 세무 · 노무',
-    title: '전문직 블로그 대행',
+    title: '전문직 마케팅 대행',
     desc: '지금 블로그가 상담 문의로 이어지는 구조인지 진단해 드립니다.',
     note: '최초 진단 무료 · 영업일 7일 이내 회신',
     label: '전문직 블로그 진단 신청 →',

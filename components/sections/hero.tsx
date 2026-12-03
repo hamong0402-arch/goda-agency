@@ -34,7 +34,7 @@ export function Hero() {
             rel="noopener noreferrer"
             className="inline-flex min-h-13 items-center justify-center gap-2 bg-brand px-7 text-[15px] font-semibold text-white transition-colors hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
-            무료 블로그 진단 신청
+            전문직 블로그 진단 신청
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
           <a

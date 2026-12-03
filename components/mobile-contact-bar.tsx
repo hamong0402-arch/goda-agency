@@ -23,7 +23,7 @@ export function MobileContactBar() {
         rel="noopener noreferrer"
         className="flex min-h-14 items-center justify-center bg-brand text-[15px] font-semibold text-white"
       >
-        {isBusiness ? '컨설팅 신청' : '무료 진단 신청'}
+        {isBusiness ? '컨설팅 신청' : '블로그 진단 신청'}
       </a>
     </div>
   )

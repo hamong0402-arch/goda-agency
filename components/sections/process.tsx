@@ -57,7 +57,7 @@ export function Process() {
             id="process-title"
             className="text-[1.75rem] leading-snug font-bold tracking-tight md:text-[2.75rem] md:leading-[1.3]"
           >
-            전문직 블로그 대행,
+            전문직 마케팅 대행,
             <br />
             <span className="text-brand">계약부터 성과까지 미리 공개합니다.</span>
           </h2>

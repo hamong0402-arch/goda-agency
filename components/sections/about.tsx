@@ -10,12 +10,16 @@ const career = [
 
 const principles = [
   {
-    title: '구조부터 설계',
-    desc: '글을 쓰기 전에 키워드 구조와 발행 순서를 먼저 짭니다. 무엇을 먼저 보여줄지가 결과를 바꿉니다.',
+    title: '강점 설계',
+    desc: '수많은 전문가 중 이 사람을 선택해야 하는 이유를 먼저 정의합니다.',
   },
   {
-    title: '선택의 동선 설계',
-    desc: '검색에서 신뢰, 신뢰에서 상담까지. 의뢰인이 이 변호사를 선택하기까지 움직이는 길을 만듭니다.',
+    title: '키워드 구조 설계',
+    desc: '고객이 실제로 검색하는 단위로 키워드를 쪼개고, 발행 순서를 짭니다.',
+  },
+  {
+    title: '신뢰의 동선 설계',
+    desc: '검색에서 신뢰, 신뢰에서 상담까지. 고객이 이 전문가를 선택하기까지 움직이는 길을 만듭니다.',
   },
   {
     title: '발행 후 재설계',
@@ -58,7 +62,7 @@ export function About() {
               때도 같았습니다. 글을 더 쓰는 것보다 키워드 구조와 글의 순서, 손님이 움직이는 길을 먼저 설계했을 때
               결과가 달라졌습니다.
             </p>
-            <p>지금은 그 방식으로 변호사와 법무법인 등 전문직의 블로그를 밑바닥부터 설계하고 운영합니다.</p>
+            <p>지금은 그 방식으로 변호사·병원·세무·노무 등 전문직의 블로그를 밑바닥부터 설계하고 운영합니다.</p>
           </Reveal>
 
           <Reveal delay={160}>
@@ -81,7 +85,7 @@ export function About() {
           </div>
         </Reveal>
 
-        <ol className="grid gap-x-10 lg:col-span-12 lg:grid-cols-3">
+        <ol className="grid gap-x-10 md:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
           {principles.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 70} className="border-t border-ink/15 py-6">
               <span className="text-sm font-bold text-brand">{String(i + 1).padStart(2, '0')}</span>
