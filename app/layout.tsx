@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import Script from 'next/script'
 import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 import { ScrollToTop } from "@/components/scroll-to-top"
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://godaagency.com'),
   alternates: { canonical: './' },
   verification: {
+    ...(siteConfig.googleVerification ? { google: siteConfig.googleVerification } : {}),
     other: { 'naver-site-verification': 'fc9fe2fbfd75a892fbcfd1f07f3f6fe673b43bc9' },
   },
   title: {
@@ -65,6 +67,17 @@ export default function RootLayout({
         <ScrollToTop />
         {children}
         <MobileContactBar />
+        {siteConfig.gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${siteConfig.gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   )

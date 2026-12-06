@@ -18,6 +18,10 @@ export const siteConfig = {
     email: 'hamong0402@gmail.com',
   },
   privacyPolicyUrl: '/privacy' as string | null,
+  /** GA4 측정 ID (예: 'G-XXXXXXXXXX'). null이면 방문 통계 코드를 넣지 않습니다. */
+  gaId: null as string | null,
+  /** 구글 서치 콘솔 HTML 태그의 content 값. null이면 넣지 않습니다. */
+  googleVerification: null as string | null,
 }
 
 /**
