@@ -69,12 +69,19 @@ export default function RootLayout({
         <MobileContactBar />
         {siteConfig.gaId && (
           <>
+            {/* Google 애널리틱스에서 받은 Google 태그 그대로 (GTM- 컨테이너는 gtm.js, G- 측정 ID는 gtag.js) */}
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.gaId}`}
+              src={
+                siteConfig.gaId.startsWith('GTM-')
+                  ? `https://www.googletagmanager.com/gtm.js?id=${siteConfig.gaId}`
+                  : `https://www.googletagmanager.com/gtag/js?id=${siteConfig.gaId}`
+              }
               strategy="afterInteractive"
             />
-            <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${siteConfig.gaId}');`}
+            <Script id="google-tag" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${
+                siteConfig.gaId.startsWith('GTM-') ? '' : `gtag('config','${siteConfig.gaId}');`
+              }`}
             </Script>
           </>
         )}
