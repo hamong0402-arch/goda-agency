@@ -48,7 +48,7 @@ export const headerMenu: HeaderMenuItem[] = [
   // 블로그 강의는 별도 사이트(AI 툴 + 강의)로 분리 예정: { label: '블로그 강의', href: '/education' },
   { label: '운영 사례', href: '/#portfolio' },
   { label: '고다 에이전시 소개', href: '/#about' },
-  // 칼럼은 글이 올라오면 다시 추가: { label: '칼럼', href: '/column' },
+  { label: '칼럼', href: '/column' },
   { label: '카톡 상담 신청', href: 'https://open.kakao.com/o/s7CUhc8h', highlight: true },
 ]
 
