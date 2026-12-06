@@ -21,7 +21,7 @@ export const siteConfig = {
   /** GA4 측정 ID (예: 'G-XXXXXXXXXX'). null이면 방문 통계 코드를 넣지 않습니다. */
   gaId: 'GTM-5JF5FRK3' as string | null,
   /** 구글 서치 콘솔 HTML 태그의 content 값. null이면 넣지 않습니다. */
-  googleVerification: null as string | null,
+  googleVerification: 'kktY7ZocApL9dBVVMEya1-zFZQJL5oobWM6UBXRweAg' as string | null,
 }
 
 /**
