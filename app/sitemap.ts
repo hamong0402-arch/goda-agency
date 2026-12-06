@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/`, priority: 1 },
     { url: `${base}/services/professional`, priority: 0.9 },
     { url: `${base}/services/business`, priority: 0.8 },
+    { url: `${base}/services/professional/report-sample`, priority: 0.7 },
+    { url: `${base}/services/business/report-sample`, priority: 0.7 },
     { url: `${base}/diagnosis`, priority: 0.7 },
     { url: `${base}/column`, priority: 0.7 },
     ...getColumns().map((c) => ({ url: `${base}/column/${c.slug}`, lastModified: c.date, priority: 0.6 })),
