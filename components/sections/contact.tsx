@@ -1,3 +1,4 @@
+import { linkProps } from '@/lib/link'
 import { Reveal } from '@/components/reveal'
 import { siteConfig } from '@/lib/site-config'
 
@@ -43,10 +44,7 @@ export function Contact() {
               <p className="mt-5 text-sm text-white/60">{p.note}</p>
               <a
                 href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex justify-center bg-brand px-6 py-4 font-semibold text-white transition-colors hover:bg-brand-strong md:self-start"
-              >
+                className="mt-6 inline-flex justify-center bg-brand px-6 py-4 font-semibold text-white transition-colors hover:bg-brand-strong md:self-start" {...linkProps(p.href)}>
                 {p.label}
               </a>
             </Reveal>

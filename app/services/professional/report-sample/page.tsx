@@ -1,3 +1,4 @@
+import { linkProps } from '@/lib/link'
 import type { Metadata } from 'next'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
@@ -692,10 +693,7 @@ export default function ProfessionalReportSamplePage() {
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <a
                 href={siteConfig.contactUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
-              >
+                className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong" {...linkProps(siteConfig.contactUrl)}>
                 전문직 블로그 진단 신청 →
               </a>
               <a

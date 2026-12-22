@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             <li>사업자 컨설팅: 성함, 상호, 업종, 지역, 블로그 주소, 연락처, 희망 상품, 상담 내용</li>
           </ul>
           <p>
-            상담 신청은 네이버 폼을 통해, 간편 문의는 카카오톡 오픈채팅을 통해 이루어집니다. 이 홈페이지는 회원가입을
+            {siteConfig.applyEndpoint ? '상담 신청은 이 홈페이지의 신청서를 통해' : '상담 신청은 네이버 폼을 통해'}, 간편 문의는 카카오톡 오픈채팅을 통해 이루어집니다. 이 홈페이지는 회원가입을
             받지 않습니다.
           </p>
           {siteConfig.gaId ? (
@@ -64,12 +64,37 @@ export default function PrivacyPage() {
       title: '5. 개인정보 처리를 위한 외부 서비스',
       body: (
         <ul>
-          <li>네이버(주) 네이버 폼: 상담 신청서 접수</li>
+          {siteConfig.applyEndpoint ? (
+            <li>Google LLC 구글 스프레드시트 · 앱스 스크립트: 홈페이지 신청서 접수와 저장</li>
+          ) : (
+            <li>네이버(주) 네이버 폼: 상담 신청서 접수</li>
+          )}
           <li>(주)카카오 카카오톡 오픈채팅: 간편 문의</li>
           {siteConfig.gaId && <li>Google LLC Google 애널리틱스: 홈페이지 방문 통계</li>}
         </ul>
       ),
     },
+    ...(siteConfig.applyEndpoint
+      ? [
+          {
+            title: '5-1. 개인정보의 국외 이전',
+            body: (
+              <>
+                <p>홈페이지 신청서에 입력하신 내용은 Google LLC의 서비스에 저장되며, 이 과정에서 국외로 이전됩니다.</p>
+                <ul>
+                  <li>이전받는 자: Google LLC</li>
+                  <li>이전 국가: 미국 등 Google 데이터센터가 있는 국가</li>
+                  <li>이전 항목: 신청서에 입력하신 내용</li>
+                  <li>이전 목적: 신청 내용의 저장과 관리</li>
+                  <li>이전 시기 및 방법: 신청서를 제출할 때 네트워크를 통해 전송</li>
+                  <li>보유 및 이용 기간: 위 3항과 같습니다</li>
+                </ul>
+                <p>국외 이전을 원하지 않으시면 신청서 대신 카카오톡으로 문의해 주세요.</p>
+              </>
+            ),
+          },
+        ]
+      : []),
     {
       title: '6. 이용자의 권리',
       body: (

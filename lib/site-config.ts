@@ -1,3 +1,11 @@
+/**
+ * 홈페이지 안 신청서가 보내는 곳(구글 앱스 스크립트 웹 앱 주소). 값을 넣으면 모든 신청 버튼이
+ * 네이버폼 대신 /apply/... 신청서 페이지로 연결됩니다. null이면 기존 네이버폼을 그대로 씁니다.
+ */
+const applyEndpoint = null as string | null
+const naverProfessionalForm = 'https://naver.me/GZ6BF43a'
+const naverBusinessForm = 'https://naver.me/54KT44O9'
+
 export const siteConfig = {
   name: 'GODA AGENCY',
   nameKo: '고다 에이전시',
@@ -8,8 +16,9 @@ export const siteConfig = {
    * 상담 문의 링크. 실제 상담 채널(카카오톡 채널, 폼, 이메일 등)이 준비되면
    * 이 값을 URL로 교체하세요. null이면 버튼은 '준비 중' 상태로 표시됩니다.
    */
-  contactUrl: 'https://naver.me/GZ6BF43a', // 전문직 블로그 진단 신청서
-  businessContactUrl: 'https://naver.me/54KT44O9', // 사업자 블로그 컨설팅 신청서
+  applyEndpoint,
+  contactUrl: applyEndpoint ? '/apply/professional' : naverProfessionalForm, // 전문직 블로그 진단 신청서
+  businessContactUrl: applyEndpoint ? '/apply/business' : naverBusinessForm, // 사업자 블로그 컨설팅 신청서
   kakaoUrl: 'https://open.kakao.com/o/s7CUhc8h',
   company: {
     representative: '이진주',

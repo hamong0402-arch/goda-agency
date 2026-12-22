@@ -1,3 +1,4 @@
+import { linkProps } from '@/lib/link'
 import type { Metadata } from "next"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
@@ -202,9 +203,8 @@ export default function ProfessionalServicePage() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href={siteConfig.contactUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
+              {...linkProps(siteConfig.contactUrl)}
             >
               전문직 블로그 진단 신청 →
             </Link>
@@ -385,10 +385,7 @@ export default function ProfessionalServicePage() {
 
             <a
               href={siteConfig.contactUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
-            >
+              className="mt-8 inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong" {...linkProps(siteConfig.contactUrl)}>
               전문직 블로그 사전 진단 신청 →
             </a>
           </div>
@@ -451,9 +448,8 @@ export default function ProfessionalServicePage() {
 
             <Link
               href={siteConfig.contactUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
+              {...linkProps(siteConfig.contactUrl)}
             >
               전문직 블로그 진단 신청 →
             </Link>

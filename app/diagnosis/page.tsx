@@ -1,3 +1,5 @@
+import { siteConfig } from '@/lib/site-config'
+import { linkProps } from '@/lib/link'
 
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
@@ -68,9 +70,10 @@ export default function DiagnosisPage() {
           </div>
 
           <Link
-            href="https://naver.me/GZ6BF43a" target="_blank" rel="noopener noreferrer"
+            href={siteConfig.contactUrl}
             className="mt-10 inline-flex bg-brand px-7 py-4 font-semibold text-white"
-          >
+              {...linkProps(siteConfig.contactUrl)}
+            >
             블로그 진단·상담 신청하기 →
           </Link>
         </section>
@@ -149,8 +152,9 @@ export default function DiagnosisPage() {
               최초 검토 무료 · 영업일 기준 7일 이내 회신
             </p>
             <Link
-              href="https://naver.me/GZ6BF43a" target="_blank" rel="noopener noreferrer"
+              href={siteConfig.contactUrl}
               className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white"
+              {...linkProps(siteConfig.contactUrl)}
             >
               블로그 진단·상담 신청하기 →
             </Link>

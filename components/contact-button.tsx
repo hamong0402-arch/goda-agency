@@ -1,3 +1,4 @@
+import { linkProps } from '@/lib/link'
 import { ArrowUpRight } from 'lucide-react'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -27,10 +28,7 @@ export function ContactButton({
     return (
       <a
         href={siteConfig.contactUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn(base, variants[variant], className)}
-      >
+        className={cn(base, variants[variant], className)} {...linkProps(siteConfig.contactUrl)}>
         {label}
         <ArrowUpRight className="size-4" aria-hidden="true" />
       </a>

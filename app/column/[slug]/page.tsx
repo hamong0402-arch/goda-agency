@@ -1,3 +1,4 @@
+import { linkProps } from '@/lib/link'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -68,18 +69,12 @@ export default async function ColumnPostPage({ params }: Props) {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href={siteConfig.contactUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex justify-center bg-brand px-6 py-4 font-semibold text-white transition-colors hover:bg-brand-strong"
-              >
+                className="inline-flex justify-center bg-brand px-6 py-4 font-semibold text-white transition-colors hover:bg-brand-strong" {...linkProps(siteConfig.contactUrl)}>
                 전문직 블로그 진단 신청 →
               </a>
               <a
                 href={siteConfig.businessContactUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex justify-center border border-white/50 px-6 py-4 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
-              >
+                className="inline-flex justify-center border border-white/50 px-6 py-4 font-semibold text-white transition-colors hover:bg-white hover:text-ink" {...linkProps(siteConfig.businessContactUrl)}>
                 사업자 블로그 컨설팅 신청 →
               </a>
             </div>
