@@ -1,6 +1,6 @@
 /**
  * 홈페이지 안 신청서가 보내는 곳(구글 앱스 스크립트 웹 앱 주소). 값을 넣으면 모든 신청 버튼이
- * 네이버폼 대신 /apply/... 신청서 페이지로 연결됩니다. null이면 기존 네이버폼을 그대로 씁니다.
+ * 네이버폼 대신 /apply 신청서 페이지로 연결됩니다. null이면 기존 네이버폼을 그대로 씁니다.
  */
 const applyEndpoint = 'https://script.google.com/macros/s/AKfycbw4HPDeRJI2w4xNqs-We8UC8LeasYmuhBz5iLm7TccWljWm9m5UQkKx_7LkDcBf43Si/exec' as string | null
 const naverProfessionalForm = 'https://naver.me/GZ6BF43a'
@@ -17,8 +17,8 @@ export const siteConfig = {
    * 이 값을 URL로 교체하세요. null이면 버튼은 '준비 중' 상태로 표시됩니다.
    */
   applyEndpoint,
-  contactUrl: applyEndpoint ? '/apply/professional' : naverProfessionalForm, // 전문직 블로그 진단 신청서
-  businessContactUrl: applyEndpoint ? '/apply/business' : naverBusinessForm, // 사업자 블로그 컨설팅 신청서
+  contactUrl: applyEndpoint ? '/apply' : naverProfessionalForm, // 무료 블로그 진단 신청서
+  businessContactUrl: applyEndpoint ? '/apply' : naverBusinessForm, // 무료 블로그 진단 신청서 (사업자도 같은 신청서)
   kakaoUrl: 'https://open.kakao.com/o/s7CUhc8h',
   company: {
     representative: '이진주',

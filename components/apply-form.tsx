@@ -3,13 +3,12 @@
 import { useRef, useState } from 'react'
 import { siteConfig } from '@/lib/site-config'
 
-import { applyCopy as copy, type Kind } from '@/lib/apply-copy'
+import { applyCopy as c } from '@/lib/apply-copy'
 
 const inputClass =
   'mt-2 w-full border border-border bg-white px-4 py-3.5 text-base text-ink placeholder:text-muted-foreground/70 focus:border-brand focus:outline-none'
 
-export function ApplyForm({ kind }: { kind: Kind }) {
-  const c = copy[kind]
+export function ApplyForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [noBlog, setNoBlog] = useState(false)
   const openedAt = useRef(Date.now())
@@ -23,10 +22,29 @@ export function ApplyForm({ kind }: { kind: Kind }) {
       setStatus('done')
       return
     }
-    const payload: Record<string, string> = { 구분: kind === 'professional' ? '전문직' : '사업자' }
+    const value: Record<string, string> = {}
     for (const f of c.fields) {
-      payload[f.name] = f.type === 'blog' && noBlog ? '블로그 없음' : String(data.get(f.name) ?? '').trim()
+      value[f.name] = f.type === 'blog' && noBlog ? '블로그 없음' : String(data.get(f.name) ?? '').trim()
     }
+    // 구글 시트 접수 스크립트의 열 이름에 맞춰 보냅니다. 구분에 따라 '전문직' / '사업자' 시트로 나뉘어 쌓입니다.
+    const business = value['구분'].startsWith('매장')
+    const payload: Record<string, string> = business
+      ? {
+          구분: '사업자',
+          성함: value['성함'],
+          상호: value['상호'],
+          '블로그 주소': value['블로그 주소'],
+          연락처: value['연락처'],
+          '상담 내용': value['고민'],
+        }
+      : {
+          구분: '전문직',
+          성함: value['성함'],
+          '사무소·병원명': value['상호'],
+          '블로그 주소': value['블로그 주소'],
+          연락처: value['연락처'],
+          '상담 내용': value['고민'],
+        }
     setStatus('sending')
     try {
       await fetch(siteConfig.applyEndpoint as string, {

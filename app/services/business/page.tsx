@@ -132,8 +132,8 @@ const compare: [string, boolean, boolean, boolean][] = [
 ]
 
 const steps = [
-  { title: "컨설팅 신청", description: "업종과 블로그 주소, 지금의 고민을 남겨 주세요." },
-  { title: "상품 안내", description: "신청 내용을 검토해 업체 상황에 맞는 상품을 안내해 드립니다." },
+  { title: "무료 진단 신청", description: "상호와 블로그 주소, 지금의 고민을 남겨 주세요." },
+  { title: "기본 진단 회신", description: "블로그를 살펴보고 문제점과 개선 방향을 회신해 드립니다. 더 세밀한 진단이나 컨설팅이 필요하면 상품을 안내해 드립니다." },
   { title: "블로그 진단", description: "블로그와 네이버 플레이스, 경쟁 업체 3곳을 함께 살펴봅니다." },
   { title: "컨설팅 · 코칭", description: "상품별 결과물을 전달하고, 진단 결과를 바탕으로 함께 실행합니다." },
 ]
@@ -151,7 +151,7 @@ const faq = [
   },
   {
     q: "어떤 상품을 골라야 할지 모르겠어요.",
-    a: "신청서에서 '아직 결정 못함'을 선택해 주세요. 신청 내용을 검토해 업체 상황에 맞는 상품을 안내해 드립니다. 신청서 검토는 무료입니다.",
+    a: "먼저 무료 블로그 진단을 신청해 주세요. 기본 진단을 회신해 드릴 때 업체 상황에 맞는 상품을 함께 안내해 드립니다.",
   },
   {
     q: "가격에 부가세가 포함되어 있나요?",
@@ -218,7 +218,7 @@ export default function BusinessServicePage() {
             <a
               href={siteConfig.businessContactUrl}
               className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong" {...linkProps(siteConfig.businessContactUrl)}>
-              사업자 블로그 컨설팅 신청 →
+              무료 블로그 진단 신청 →
             </a>
             <a
               href="#cases"
@@ -383,11 +383,10 @@ export default function BusinessServicePage() {
 
             <div className="mt-6 space-y-1 text-[15px] leading-relaxed text-ink">
               <p>
-                <strong>신청서 검토는 무료</strong>이며, 진단 리포트부터 유료로 진행됩니다. 모든 가격은 부가세 별도입니다.
+                <strong>기본 진단은 무료</strong>이며, 더 세밀한 진단인 진단 리포트부터 유료로 진행됩니다. 모든 가격은 부가세 별도입니다.
               </p>
               <p className="text-muted-foreground">
-                신청서에서 원하는 상품을 선택해 주세요. 아직 정하지 못하셨다면 &lsquo;아직 결정 못함&rsquo;을 고르시면 맞는
-                상품을 안내해 드립니다.
+                신청서에는 상품을 고르는 칸이 없습니다. 기본 진단을 받아 보신 뒤 필요한 상품을 정하시면 됩니다.
               </p>
             </div>
 
@@ -447,13 +446,13 @@ export default function BusinessServicePage() {
               <span className="text-brand">설계된 블로그가 있습니다.</span>
             </h2>
             <p className="mt-7 max-w-2xl leading-relaxed text-white/70">
-              업종과 지금 블로그의 고민을 알려 주세요. 신청 내용을 검토해 맞는 상품을 안내해 드립니다.
+              상호와 지금 블로그의 고민을 알려 주세요. 기본 진단을 회신해 드리고, 필요하면 맞는 상품을 안내해 드립니다.
             </p>
-            <p className="mt-5 text-sm text-white/60">신청서 검토 무료 · 영업일 기준 7일 이내 회신</p>
+            <p className="mt-5 text-sm text-white/60">기본 진단 무료 · 영업일 기준 7일 이내 회신</p>
             <a
               href={siteConfig.businessContactUrl}
               className="mt-8 inline-flex bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong" {...linkProps(siteConfig.businessContactUrl)}>
-              사업자 블로그 컨설팅 신청 →
+              무료 블로그 진단 신청 →
             </a>
           </div>
         </section>

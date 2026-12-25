@@ -8,15 +8,15 @@ const paths = [
     title: '전문직 마케팅 대행',
     desc: '지금 블로그가 상담 문의로 이어지는 구조인지 진단해 드립니다.',
     note: '최초 진단 무료 · 영업일 7일 이내 회신',
-    label: '전문직 블로그 진단 신청 →',
+    label: '무료 블로그 진단 신청 →',
     href: siteConfig.contactUrl,
   },
   {
     who: '인테리어 · 학원 · 필라테스 등 사업자',
     title: '사업자 블로그 컨설팅',
     desc: '대표님이 직접 운영할 수 있도록 블로그와 플레이스를 진단하고 방향을 잡아 드립니다.',
-    note: '신청서 검토 무료 · 영업일 7일 이내 회신',
-    label: '사업자 블로그 컨설팅 신청 →',
+    note: '기본 진단 무료 · 영업일 7일 이내 회신',
+    label: '무료 블로그 진단 신청 →',
     href: siteConfig.businessContactUrl,
   },
 ]

@@ -694,7 +694,7 @@ export default function ProfessionalReportSamplePage() {
               <a
                 href={siteConfig.contactUrl}
                 className="inline-flex justify-center bg-brand px-7 py-4 font-semibold text-white transition-colors hover:bg-brand-strong" {...linkProps(siteConfig.contactUrl)}>
-                전문직 블로그 진단 신청 →
+                무료 블로그 진단 신청 →
               </a>
               <a
                 href="/services/professional"
